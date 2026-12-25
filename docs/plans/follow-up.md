@@ -62,10 +62,15 @@ switched, so both describe the same faces.
 2. Link or summarise the logo permission.
 3. Decide whether the card and banners move here.
 
-## Charter (charter#887)
+## Charter (spec-kitty-charter#887)
 
-Not read in this operation: this session has no access to the Charter
-repository. Reconcile with its owner.
+1. Drop `"Swansea"` from `--dk-font-sans` in the Javadoc docsite stylesheet
+   (`service/charter-reports/src/javadoc/charter-docsite.css`), or use the
+   Open Kitty stack (`"DINish", ui-sans-serif, system-ui, sans-serif`). The
+   page then needs no font files: without DINish installed it falls back to the
+   system face.
+2. If Charter ever serves pack binary assets, surface each asset's licence,
+   together with the sidecar licence field proposed in open-packs#509.
 
 ## Pack Composer
 
