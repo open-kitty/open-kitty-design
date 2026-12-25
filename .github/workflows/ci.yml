@@ -1,4 +1,3 @@
-# Not yet run: written before the repository existed. Verify on the first PR.
 name: ci
 on:
   pull_request:
