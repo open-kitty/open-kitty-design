@@ -1,0 +1,55 @@
+/*
+ * Open Kitty overlay for Doc Kitty: presentation touches that tokens alone do
+ * not reach. Kept small on purpose. Flat colour only: no gradients, no glows.
+ * Every value comes from a --dk-* or --ok-* token.
+ */
+
+/* Type: DINish for headings and the site title, a touch of negative tracking. */
+:where(.sl-markdown-content) :where(h1, h2, h3, h4),
+h1#_top,
+.site-title,
+a.site-title {
+  font-family: var(--dk-font-display);
+  letter-spacing: var(--ok-tracking-display);
+}
+.site-title,
+a.site-title {
+  font-weight: var(--dk-weight-bold);
+}
+
+/* The header rests on a single gold hairline: the shield's edge, as a rule. */
+header.header {
+  border-bottom: 1px solid var(--dk-color-border);
+  box-shadow: inset 0 -2px 0 0 var(--ok-color-gold);
+}
+
+/* Links: underlined, with room to breathe; the colour carries the brand. */
+:where(.sl-markdown-content) a:not(:where(.not-content *, [class])) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+:where(.sl-markdown-content) a:not(:where(.not-content *, [class])):hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Inline code sits on the inset surface, in the mono face. */
+:where(.sl-markdown-content) :not(pre) > code {
+  font-family: var(--dk-font-mono);
+  background: var(--dk-color-surface-inset);
+  border-radius: var(--dk-radius-sm);
+  padding: 0.1em 0.35em;
+}
+
+/* Focus: a ring set off from the surface, purple in light and gold in dark. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ok-color-focus);
+  outline-offset: 2px;
+  border-radius: var(--dk-radius-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(a) {
+    transition: color var(--ok-motion-duration-fast) var(--ok-motion-easing),
+      text-decoration-thickness var(--ok-motion-duration-fast) var(--ok-motion-easing);
+  }
+}

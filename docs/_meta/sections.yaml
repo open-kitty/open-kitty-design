@@ -1,0 +1,28 @@
+# Authored section registry for this docs tree (Doc Kitty ADR-0004).
+version: 1
+sections:
+  - id: context
+    label: Context
+    order: 10
+    type: Context
+    purpose: What the Open Kitty identity is for and what it should feel like.
+  - id: guides
+    label: Guidelines
+    order: 20
+    type: Guide
+    purpose: Colour, type, space, accessibility and marks, and how to use them.
+  - id: architecture
+    label: Architecture
+    order: 30
+    type: Architecture
+    purpose: How the identity is packaged and distributed, and where every asset came from.
+  - id: adr
+    label: Decision Records
+    order: 40
+    type: ADR
+    purpose: The decisions behind the package.
+  - id: plans
+    label: Plans
+    order: 50
+    type: Plan
+    purpose: Scoped follow-up work.

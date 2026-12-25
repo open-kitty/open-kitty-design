@@ -1,0 +1,23 @@
+{
+  "name": "site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Open Kitty brand-guidance site: this repository's docs/, built with Doc Kitty and the Open Kitty overlay.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.3",
+    "@astrojs/sitemap": "^3.7.4",
+    "@open-kitty/design": "workspace:*",
+    "@open-kitty/doc-toolkit": "0.9.0",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/starlight": "^0.42.6",
+    "typescript": "^5.9.3"
+  }
+}

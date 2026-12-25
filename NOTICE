@@ -1,0 +1,17 @@
+Open Kitty Design
+Copyright (c) 2026 Open Kitty Community. MIT licence: see LICENSE.
+
+This package redistributes third-party typefaces, unmodified, under the
+SIL Open Font License 1.1:
+
+  DINish v4.007
+    Copyright 2021-2024 The DINish Project Authors (https://github.com/playbeing/dinish)
+    Licence: fonts/dinish/OFL.txt
+
+  JetBrains Mono v2.304
+    Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+    Licence: fonts/jetbrains-mono/OFL.txt
+
+The Open Kitty shield (assets/shield/) is licensed under CC BY 4.0.
+Attribution: "Open Kitty shield, by the Open Kitty contributors, CC BY 4.0".
+See LICENSING.md.

@@ -1,0 +1,10 @@
+# Tools catalog (Doc Kitty ADR-0018).
+- id: dinish
+  name: DINish
+  url: https://github.com/playbeing/dinish
+- id: jetbrains-mono
+  name: JetBrains Mono
+  url: https://github.com/JetBrains/JetBrainsMono
+- id: doc-kitty
+  name: Doc Kitty
+  url: https://github.com/open-kitty/doc-kitty

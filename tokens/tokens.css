@@ -1,0 +1,175 @@
+/*
+ * Open Kitty design tokens, version 0.1.0.
+ * GENERATED from tokens/tokens.json by scripts/build-tokens.mjs. Do not edit.
+ *
+ * Framework-neutral: any page can load this file and read --ok-* properties.
+ * Light is the default. Dark applies with data-theme="dark" on an ancestor, or
+ * with prefers-color-scheme: dark when no data-theme is set.
+ */
+
+:root {
+  --ok-brand-purple: #74127F;
+  --ok-brand-purple-deep: #4B0C61;
+  --ok-brand-purple-bright: #8C1C93;
+  --ok-brand-gold: #F6C12B;
+  --ok-brand-gold-deep: #E9A31B;
+  --ok-brand-cream: #FCF8ED;
+  --ok-brand-ink: #170E10;
+  --ok-font-sans: "DINish", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ok-font-display: "DINish", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ok-font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --ok-weight-normal: 400;
+  --ok-weight-medium: 500;
+  --ok-weight-semibold: 500;
+  --ok-weight-bold: 700;
+  --ok-weight-display: 700;
+  --ok-leading-tight: 1.2;
+  --ok-leading-normal: 1.55;
+  --ok-leading-relaxed: 1.7;
+  --ok-tracking-caps: 0.08em;
+  --ok-tracking-display: -0.005em;
+  --ok-space-3xs: 0.25rem;
+  --ok-space-2xs: 0.5rem;
+  --ok-space-xs: 0.75rem;
+  --ok-space-sm: 1rem;
+  --ok-space-md: 1.5rem;
+  --ok-space-lg: 2rem;
+  --ok-space-xl: 3rem;
+  --ok-space-2xl: 4rem;
+  --ok-radius-sm: 0.25rem;
+  --ok-radius-md: 0.5rem;
+  --ok-radius-lg: 0.75rem;
+  --ok-radius-pill: 999px;
+  --ok-motion-duration-fast: 120ms;
+  --ok-motion-duration-normal: 200ms;
+  --ok-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+  --ok-color-bg: #FBF8F1;
+  --ok-color-bg-nav: #F4EFE3;
+  --ok-color-bg-sidebar: #F4EFE3;
+  --ok-color-surface-1: #FFFDF8;
+  --ok-color-surface-2: #F3EDE0;
+  --ok-color-surface-inset: #EBE3D2;
+  --ok-color-border: #E2D8C5;
+  --ok-color-border-strong: #C9BBA3;
+  --ok-color-text: #2B2028;
+  --ok-color-text-strong: #170E10;
+  --ok-color-text-muted: #65565F;
+  --ok-color-text-accent: #74127F;
+  --ok-color-text-invert: #FBF8F1;
+  --ok-color-accent-low: #F1E4F2;
+  --ok-color-accent: #74127F;
+  --ok-color-accent-high: #4B0C61;
+  --ok-color-accent-text: #FFFDF8;
+  --ok-color-gold: #9A6510;
+  --ok-color-gold-fill: #F6C12B;
+  --ok-color-gold-fill-text: #170E10;
+  --ok-color-focus: #74127F;
+  --ok-color-info: #1E5A85;
+  --ok-color-info-bg: #E3EDF5;
+  --ok-color-success: #2C6638;
+  --ok-color-success-bg: #E2EFE2;
+  --ok-color-warning: #7F4D00;
+  --ok-color-warning-bg: #FAEED4;
+  --ok-color-danger: #9E2428;
+  --ok-color-danger-bg: #F8E2DF;
+  --ok-color-neutral: #5B5059;
+  --ok-color-neutral-bg: #EEE8E2;
+  --ok-color-diagram-node-fill: #F3EDE0;
+  --ok-color-diagram-node-border: #7A6A72;
+  --ok-color-diagram-node-text: #2B2028;
+  --ok-color-diagram-edge: #74127F;
+  --ok-color-diagram-subgraph-title: #4B0C61;
+  --ok-color-diagram-cluster-fill: #F8F3E8;
+  --ok-shadow-sm: 0 1px 2px rgba(43, 32, 40, 0.06);
+  --ok-shadow-md: 0 2px 6px rgba(43, 32, 40, 0.08);
+  --ok-shadow-lg: 0 8px 24px rgba(43, 32, 40, 0.10);
+  color-scheme: light dark;
+}
+
+[data-theme='dark'] {
+  --ok-color-bg: #1B1218;
+  --ok-color-bg-nav: #21161E;
+  --ok-color-bg-sidebar: #21161E;
+  --ok-color-surface-1: #271B24;
+  --ok-color-surface-2: #2E212B;
+  --ok-color-surface-inset: #352733;
+  --ok-color-border: #3F2F3B;
+  --ok-color-border-strong: #5A4655;
+  --ok-color-text: #E8E0D8;
+  --ok-color-text-strong: #FCF8ED;
+  --ok-color-text-muted: #B4A6AE;
+  --ok-color-text-accent: #F6C12B;
+  --ok-color-text-invert: #1B1218;
+  --ok-color-accent-low: #3B2142;
+  --ok-color-accent: #F6C12B;
+  --ok-color-accent-high: #FFE25A;
+  --ok-color-accent-text: #170E10;
+  --ok-color-gold: #F6C12B;
+  --ok-color-gold-fill: #F6C12B;
+  --ok-color-gold-fill-text: #170E10;
+  --ok-color-focus: #F6C12B;
+  --ok-color-info: #8DC3E8;
+  --ok-color-info-bg: #162838;
+  --ok-color-success: #93CF9D;
+  --ok-color-success-bg: #172E1D;
+  --ok-color-warning: #F0C46E;
+  --ok-color-warning-bg: #372811;
+  --ok-color-danger: #F1A29D;
+  --ok-color-danger-bg: #3B1A1D;
+  --ok-color-neutral: #C3B7BF;
+  --ok-color-neutral-bg: #2C2229;
+  --ok-color-diagram-node-fill: #2E212B;
+  --ok-color-diagram-node-border: #A08E99;
+  --ok-color-diagram-node-text: #E8E0D8;
+  --ok-color-diagram-edge: #F6C12B;
+  --ok-color-diagram-subgraph-title: #E4C6E7;
+  --ok-color-diagram-cluster-fill: #21161E;
+  --ok-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --ok-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.40);
+  --ok-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --ok-color-bg: #1B1218;
+    --ok-color-bg-nav: #21161E;
+    --ok-color-bg-sidebar: #21161E;
+    --ok-color-surface-1: #271B24;
+    --ok-color-surface-2: #2E212B;
+    --ok-color-surface-inset: #352733;
+    --ok-color-border: #3F2F3B;
+    --ok-color-border-strong: #5A4655;
+    --ok-color-text: #E8E0D8;
+    --ok-color-text-strong: #FCF8ED;
+    --ok-color-text-muted: #B4A6AE;
+    --ok-color-text-accent: #F6C12B;
+    --ok-color-text-invert: #1B1218;
+    --ok-color-accent-low: #3B2142;
+    --ok-color-accent: #F6C12B;
+    --ok-color-accent-high: #FFE25A;
+    --ok-color-accent-text: #170E10;
+    --ok-color-gold: #F6C12B;
+    --ok-color-gold-fill: #F6C12B;
+    --ok-color-gold-fill-text: #170E10;
+    --ok-color-focus: #F6C12B;
+    --ok-color-info: #8DC3E8;
+    --ok-color-info-bg: #162838;
+    --ok-color-success: #93CF9D;
+    --ok-color-success-bg: #172E1D;
+    --ok-color-warning: #F0C46E;
+    --ok-color-warning-bg: #372811;
+    --ok-color-danger: #F1A29D;
+    --ok-color-danger-bg: #3B1A1D;
+    --ok-color-neutral: #C3B7BF;
+    --ok-color-neutral-bg: #2C2229;
+    --ok-color-diagram-node-fill: #2E212B;
+    --ok-color-diagram-node-border: #A08E99;
+    --ok-color-diagram-node-text: #E8E0D8;
+    --ok-color-diagram-edge: #F6C12B;
+    --ok-color-diagram-subgraph-title: #E4C6E7;
+    --ok-color-diagram-cluster-fill: #21161E;
+    --ok-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --ok-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.40);
+    --ok-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}

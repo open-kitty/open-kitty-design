@@ -1,0 +1,74 @@
+/*
+ * Open Kitty overlay for Doc Kitty: maps Doc Kitty's --dk-* token catalog onto
+ * the neutral --ok-* tokens (tokens/tokens.css). --dk-* only; never --sl-*:
+ * Doc Kitty's base sheet owns the bridge into Starlight.
+ *
+ * The colour block is declared for :root and again for :root[data-theme='dark'],
+ * so it wins over Doc Kitty's own per-mode blocks by source order at equal
+ * specificity (this sheet loads after the generated token sheet). The values are
+ * var() references, so the --ok-* tokens decide the mode.
+ *
+ * Spacing and the type scale are inherited from Doc Kitty's default: the Open
+ * Kitty values are the same 4px ramp and 12-30px scale.
+ */
+
+:root {
+  --dk-font-sans: var(--ok-font-sans);
+  --dk-font-display: var(--ok-font-display);
+  --dk-font-mono: var(--ok-font-mono);
+  --dk-weight-normal: var(--ok-weight-normal);
+  --dk-weight-medium: var(--ok-weight-medium);
+  --dk-weight-semibold: var(--ok-weight-semibold);
+  --dk-weight-bold: var(--ok-weight-bold);
+  --dk-weight-display: var(--ok-weight-display);
+  --dk-leading-tight: var(--ok-leading-tight);
+  --dk-leading-normal: var(--ok-leading-normal);
+  --dk-leading-relaxed: var(--ok-leading-relaxed);
+  --dk-tracking-caps: var(--ok-tracking-caps);
+  --dk-radius-sm: var(--ok-radius-sm);
+  --dk-radius-md: var(--ok-radius-md);
+  --dk-radius-lg: var(--ok-radius-lg);
+  --dk-radius-pill: var(--ok-radius-pill);
+}
+
+:root,
+:root[data-theme='light'],
+:root[data-theme='dark'] {
+  --dk-color-bg: var(--ok-color-bg);
+  --dk-color-bg-nav: var(--ok-color-bg-nav);
+  --dk-color-bg-sidebar: var(--ok-color-bg-sidebar);
+  --dk-color-surface-1: var(--ok-color-surface-1);
+  --dk-color-surface-2: var(--ok-color-surface-2);
+  --dk-color-surface-inset: var(--ok-color-surface-inset);
+  --dk-color-border: var(--ok-color-border);
+  --dk-color-border-strong: var(--ok-color-border-strong);
+  --dk-color-text: var(--ok-color-text);
+  --dk-color-text-strong: var(--ok-color-text-strong);
+  --dk-color-text-muted: var(--ok-color-text-muted);
+  --dk-color-text-accent: var(--ok-color-text-accent);
+  --dk-color-text-invert: var(--ok-color-text-invert);
+  --dk-color-accent-low: var(--ok-color-accent-low);
+  --dk-color-accent: var(--ok-color-accent);
+  --dk-color-accent-high: var(--ok-color-accent-high);
+  --dk-color-accent-text: var(--ok-color-accent-text);
+  --dk-color-info: var(--ok-color-info);
+  --dk-color-info-bg: var(--ok-color-info-bg);
+  --dk-color-success: var(--ok-color-success);
+  --dk-color-success-bg: var(--ok-color-success-bg);
+  --dk-color-warning: var(--ok-color-warning);
+  --dk-color-warning-bg: var(--ok-color-warning-bg);
+  --dk-color-danger: var(--ok-color-danger);
+  --dk-color-danger-bg: var(--ok-color-danger-bg);
+  --dk-color-neutral: var(--ok-color-neutral);
+  --dk-color-neutral-bg: var(--ok-color-neutral-bg);
+  --dk-diagram-node-fill: var(--ok-color-diagram-node-fill);
+  --dk-diagram-node-border: var(--ok-color-diagram-node-border);
+  --dk-diagram-node-text: var(--ok-color-diagram-node-text);
+  --dk-diagram-edge: var(--ok-color-diagram-edge);
+  --dk-diagram-subgraph-title: var(--ok-color-diagram-subgraph-title);
+  --dk-diagram-cluster-fill: var(--ok-color-diagram-cluster-fill);
+  --dk-shadow-sm: var(--ok-shadow-sm);
+  --dk-shadow-md: var(--ok-shadow-md);
+  --dk-shadow-lg: var(--ok-shadow-lg);
+  --dk-shadow-focus: 0 0 0 2px var(--ok-color-bg), 0 0 0 4px var(--ok-color-focus);
+}

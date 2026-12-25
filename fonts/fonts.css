@@ -1,0 +1,17 @@
+/*
+ * Open Kitty typefaces, self-hosted. Both are SIL OFL-1.1; their licences sit
+ * beside the files (an OFL.txt in each face folder). Provenance: assets/INVENTORY.yaml.
+ *
+ * DINish v4.007 (playbeing/dinish): body and display.
+ * JetBrains Mono v2.304 (JetBrains/JetBrainsMono): code.
+ * Only the weights the tokens use are shipped. font-display: swap keeps text
+ * readable in the fallback stack while a face loads.
+ */
+@font-face { font-family: 'DINish'; font-style: normal; font-weight: 400; font-display: swap; src: url('./dinish/DINish-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'DINish'; font-style: italic; font-weight: 400; font-display: swap; src: url('./dinish/DINish-Italic.woff2') format('woff2'); }
+@font-face { font-family: 'DINish'; font-style: normal; font-weight: 500; font-display: swap; src: url('./dinish/DINish-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'DINish'; font-style: normal; font-weight: 700; font-display: swap; src: url('./dinish/DINish-Bold.woff2') format('woff2'); }
+@font-face { font-family: 'DINish'; font-style: italic; font-weight: 700; font-display: swap; src: url('./dinish/DINish-BoldItalic.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('./jetbrains-mono/JetBrainsMono-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: italic; font-weight: 400; font-display: swap; src: url('./jetbrains-mono/JetBrainsMono-Italic.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('./jetbrains-mono/JetBrainsMono-Bold.woff2') format('woff2'); }

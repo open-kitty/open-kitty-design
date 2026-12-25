@@ -1,0 +1,56 @@
+{
+  "name": "@open-kitty/design",
+  "version": "0.1.0",
+  "description": "Open Kitty's visual identity: design tokens, typefaces, marks, and a Doc Kitty theme overlay.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSING.md",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/open-kitty/open-kitty-design.git"
+  },
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "exports": {
+    "./tokens.css": "./tokens/tokens.css",
+    "./tokens.json": "./tokens/tokens.json",
+    "./fonts.css": "./fonts/fonts.css",
+    "./fonts/*": "./fonts/*",
+    "./assets/*": "./assets/*",
+    "./doc-kitty": "./doc-kitty/index.ts",
+    "./doc-kitty/*": "./doc-kitty/*"
+  },
+  "files": [
+    "tokens/",
+    "fonts/",
+    "assets/",
+    "doc-kitty/",
+    "LICENSING.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "peerDependencies": {
+    "@open-kitty/doc-toolkit": ">=0.9.0 <1"
+  },
+  "peerDependenciesMeta": {
+    "@open-kitty/doc-toolkit": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "check": "node scripts/build-tokens.mjs --check && node scripts/check-contrast.mjs && node scripts/verify-assets.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs --verbose",
+    "check:assets": "node scripts/verify-assets.mjs",
+    "build:site": "pnpm --filter site build",
+    "build:site:neutral": "OK_THEME=off DK_OUTDIR=dist-neutral pnpm --filter site build",
+    "check:sites": "node scripts/assert-sites.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.8.1"
+  }
+}

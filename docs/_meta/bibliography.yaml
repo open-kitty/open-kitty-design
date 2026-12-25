@@ -1,0 +1,10 @@
+# Bibliography catalog (Doc Kitty ADR-0018).
+- id: wcag-22
+  title: Web Content Accessibility Guidelines (WCAG) 2.2
+  url: https://www.w3.org/TR/WCAG22/
+- id: ofl-11
+  title: SIL Open Font License, Version 1.1
+  url: https://openfontlicense.org/
+- id: cc-by-40
+  title: Creative Commons Attribution 4.0 International
+  url: https://creativecommons.org/licenses/by/4.0/

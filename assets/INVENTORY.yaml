@@ -1,0 +1,77 @@
+# Open Kitty Design asset inventory.
+#
+# Every binary or third-party file this package distributes has one entry:
+# where it came from, at which version, under which licence, and why it is
+# here. `pnpm check:assets` fails if a file under fonts/ or assets/ is missing
+# from this list, if its sha256 differs, or if its licence file is absent.
+# Reviewed: 2026-12-25.
+version: 1
+groups:
+  - id: dinish
+    name: DINish
+    kind: typeface
+    licence: OFL-1.1
+    licence_file: fonts/dinish/OFL.txt
+    copyright: "Copyright 2021-2024 The DINish Project Authors (https://github.com/playbeing/dinish)"
+    source: https://github.com/playbeing/dinish
+    version: v4.007
+    source_commit: 56416a590a5b4ef7f121d1c20cbbd173ebbfab51
+    source_path: fonts/woff2/DINish/
+    evidence: "name ID 13 of each file: licensed under the SIL Open Font License, Version 1.1; OFL.txt at the tag names no Reserved Font Name for DINish."
+    notes: >-
+      Derived from Altinn-DIN, which derives from Datto's D-DIN. "D-DIN" and
+      "Altinn-DIN" are Reserved Font Names upstream: call this face DINish,
+      never D-DIN. Unmodified files, so OFL section 3 does not apply. The
+      upstream repository also holds a CC-BY-SA-4.0.txt; the README states
+      the fonts are OFL-1.1 and no font file names CC-BY-SA, so it is taken
+      to cover non-font material, which is not copied here.
+    purpose: Body and display face.
+    files:
+      - { path: fonts/dinish/DINish-Bold.woff2, sha256: 00aaeae8f7c22227558a3acdd1f3f1a64b693385293b91a1a421a90aa135dc8b }
+      - { path: fonts/dinish/DINish-BoldItalic.woff2, sha256: 8105f0e0eb7e669283b673468f32468f94b42cfed1c55d4b756577d941f4cc72 }
+      - { path: fonts/dinish/DINish-Italic.woff2, sha256: b1fefcf714451a5233bf8e62acab474ab9ed7889a9e5eca872977d1b432d24d8 }
+      - { path: fonts/dinish/DINish-Medium.woff2, sha256: 7a1ce5db88508fdb26e34bfb6d5cb44d8c9982f1b00bf7f1ceaeb10611507856 }
+      - { path: fonts/dinish/DINish-Regular.woff2, sha256: 37b7aba2f32938ac2f80b421e8401b9cf5a9c23f239c154faff3aa3a0b5e3914 }
+  - id: jetbrains-mono
+    name: JetBrains Mono
+    kind: typeface
+    licence: OFL-1.1
+    licence_file: fonts/jetbrains-mono/OFL.txt
+    copyright: "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)"
+    source: https://github.com/JetBrains/JetBrainsMono/releases/tag/v2.304
+    version: v2.304
+    source_commit: cd5227bd1f61dff3bbd6c814ceaf7ffd95e947d9
+    source_archive: JetBrainsMono-2.304.zip
+    source_archive_sha256: 6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf
+    source_path: fonts/webfonts/
+    evidence: OFL.txt and AUTHORS.txt in the release archive.
+    notes: Unmodified release files. AUTHORS.txt travels with them.
+    purpose: Code face.
+    files:
+      - { path: fonts/jetbrains-mono/AUTHORS.txt, sha256: 33f99c94ef0a0909d7584a5d4bde1fb9b1630daa620f5a788c28c43327e79412 }
+      - { path: fonts/jetbrains-mono/JetBrainsMono-Bold.woff2, sha256: c503cc5ec5f8b2c7666b7ecda1adf44bd45f2e6579b2eba0fc292150416588a2 }
+      - { path: fonts/jetbrains-mono/JetBrainsMono-Italic.woff2, sha256: cb6a1b246318ed3885d7dffa14a2609297fe80e9b8e500bea33b52fa312a36a4 }
+      - { path: fonts/jetbrains-mono/JetBrainsMono-Regular.woff2, sha256: a9cb1cd82332b23a47e3a1239d25d13c86d16c4220695e34b243effa999f45f2 }
+  - id: open-kitty-shield
+    name: Open Kitty shield
+    kind: mark
+    licence: CC-BY-4.0
+    licence_file: LICENSING.md
+    copyright: "Open Kitty contributors"
+    attribution: "Open Kitty shield, by the Open Kitty contributors, CC BY 4.0"
+    source: https://github.com/open-kitty/.github/blob/a2ba79b33611c173e028158a5c1cd500f99004dc/assets/shield/open-kitty-shield.svg
+    version: open-kitty/.github@a2ba79b
+    evidence: >-
+      Licence declared by the Operator on 2026-12-25 in the Operation New
+      Colours session, in answer to open-kitty/.github#7, for use in this
+      package. The licence covers the artwork; it is not a trademark licence
+      (see LICENSING.md). open-kitty/.github itself still declares no licence:
+      the declaration should be recorded there too (follow-up).
+    notes: >-
+      A hand-drawn vector reconstruction of the approved ceremonial crest
+      (open-kitty/.github assets/README.md). The original kitty logo it
+      descends from is "retained with permission" for lineage use; the written
+      permission is not linked (open-kitty/.github#7).
+    purpose: Logo and favicon of Open Kitty sites.
+    files:
+      - { path: assets/shield/open-kitty-shield.svg, sha256: 70874630f9e62ecbfb54c4f3831f4b8d3ba911e3c75c2a56666efc8c0140fa04 }
