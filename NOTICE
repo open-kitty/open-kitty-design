@@ -1,5 +1,7 @@
 Open Kitty Design
-Copyright (c) 2026 Open Kitty Community. MIT licence: see LICENSE.
+Copyright (c) 2026 Open Kitty Community.
+Code, tokens and stylesheets: MIT. Documentation: CC BY 4.0.
+Per-file licensing: REUSE.toml; licence texts: LICENSES/.
 
 This package redistributes third-party typefaces, unmodified, under the
 SIL Open Font License 1.1:

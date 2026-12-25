@@ -56,7 +56,7 @@ groups:
     name: Open Kitty shield
     kind: mark
     licence: CC-BY-4.0
-    licence_file: LICENSING.md
+    licence_file: LICENSES/CC-BY-4.0.txt
     copyright: "Open Kitty contributors"
     attribution: "Open Kitty shield, by the Open Kitty contributors, CC BY 4.0"
     source: https://github.com/open-kitty/.github/blob/a2ba79b33611c173e028158a5c1cd500f99004dc/assets/shield/open-kitty-shield.svg

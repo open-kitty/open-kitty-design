@@ -1,14 +1,22 @@
 # Licensing
 
-This repository holds three kinds of material under three licences. Each file's
-licence follows from where it sits; [`assets/INVENTORY.yaml`](./assets/INVENTORY.yaml)
-records the source, version and licence of every file that did not originate here.
+This repository follows the [REUSE](https://reuse.software) specification:
+[`REUSE.toml`](./REUSE.toml) gives every file its licence and copyright, the
+licence texts are in [`LICENSES/`](./LICENSES), and `reuse lint` checks it.
+[`assets/INVENTORY.yaml`](./assets/INVENTORY.yaml) records the source, version
+and checksum of every file that did not originate here.
 
 | Material | Where | Licence |
 |---|---|---|
-| Code, design tokens, stylesheets and documentation written here | everything not listed below | MIT ([`LICENSE`](./LICENSE)) |
-| Typefaces: DINish, JetBrains Mono | `fonts/dinish/`, `fonts/jetbrains-mono/` | SIL Open Font License 1.1, in the `OFL.txt` beside each face |
-| The Open Kitty shield | `assets/shield/` | Creative Commons Attribution 4.0 International (CC BY 4.0) |
+| Code, design tokens and stylesheets | everything not listed below | MIT ([`LICENSES/MIT.txt`](./LICENSES/MIT.txt), also [`LICENSE`](./LICENSE)) |
+| Documentation and brand guidance | `docs/`, `README.md`, this file, `NOTICE` | CC BY 4.0 ([`LICENSES/CC-BY-4.0.txt`](./LICENSES/CC-BY-4.0.txt)) |
+| Typefaces: DINish, JetBrains Mono | `fonts/dinish/`, `fonts/jetbrains-mono/` | SIL Open Font License 1.1 ([`LICENSES/OFL-1.1.txt`](./LICENSES/OFL-1.1.txt); each face's own `OFL.txt` travels beside it) |
+| The Open Kitty shield | `assets/shield/` | CC BY 4.0, with the usage note below |
+
+## The documentation
+
+Credit reuse of the guidance as: "Open Kitty Design documentation, by the Open
+Kitty Community, CC BY 4.0", with a link to the source.
 
 ## The typefaces
 

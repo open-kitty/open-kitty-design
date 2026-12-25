@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Open Kitty's visual identity: design tokens, typefaces, marks, and a Doc Kitty theme overlay.",
   "type": "module",
-  "license": "SEE LICENSE IN LICENSING.md",
+  "license": "MIT AND CC-BY-4.0 AND OFL-1.1",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/open-kitty/open-kitty-design.git"
@@ -28,7 +28,9 @@
     "doc-kitty/",
     "LICENSING.md",
     "LICENSE",
-    "NOTICE"
+    "NOTICE",
+    "LICENSES/",
+    "REUSE.toml"
   ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"

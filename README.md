@@ -43,5 +43,5 @@ in `~/.npmrc` (see Doc Kitty's consumer setup guide).
 
 ## Licensing
 
-Code, tokens and docs: MIT. Fonts: OFL-1.1. Shield: CC BY 4.0. See
-[LICENSING.md](./LICENSING.md) and the [asset inventory](./assets/INVENTORY.yaml).
+Code and tokens: MIT. Docs: CC BY 4.0. Fonts: OFL-1.1. Shield: CC BY 4.0.
+REUSE-compliant (`reuse lint`). See [LICENSING.md](./LICENSING.md) and the [asset inventory](./assets/INVENTORY.yaml).
