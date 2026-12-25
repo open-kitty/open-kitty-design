@@ -30,12 +30,11 @@ universal gate.
 
 ## Doc Kitty (doc-kitty#533)
 
-1. Export `DocKittyTheme` from `@open-kitty/doc-toolkit/config`, so overlays need
-   not derive the type.
-2. Resolve a theme's `assets.favicon` from the consumer's project, not from the
-   toolkit's own package (`src/lib/favicon.ts`). Today a favicon in a separate
-   brand package resolves only as an absolute path, which this package's
-   overlay works around.
+1. and 2. **In review as doc-kitty#534**: export `DocKittyTheme` from
+   `@open-kitty/doc-toolkit/config`, and resolve a theme's `assets.favicon`
+   from the consumer's project as well as the toolkit. Once a release carries
+   it, drop this package's derived type and `faviconForDocKitty()` workaround
+   and raise the peer floor.
 3. An ADR that records composition with an external brand package, amending
    ADR-0011 for brand themes.
 4. Move Doc Kitty's own sites to the Open Kitty theme, by depending on this
