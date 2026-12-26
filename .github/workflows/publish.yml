@@ -1,0 +1,112 @@
+# Publishes @open-kitty/design to GitHub Packages (npm.pkg.github.com) when a
+# version tag (v<package.json version>, e.g. v0.1.0) is pushed. Nothing goes to
+# npmjs.org: publishConfig in package.json names GitHub Packages.
+#
+# The Operator pushes the tag by hand; this workflow never creates tags or
+# GitHub releases.
+#
+# Three jobs:
+#  - `pack` checks the tag, then packs the tarball straight from the checkout,
+#    before any dependency is installed or any build runs, and refuses any file
+#    that is not on the allowlist below. Only the runner's own Node runs there.
+#  - `verify` installs dependencies and runs the same gates as ci.yml.
+#  - `publish`, the only job with packages: write, needs both and uploads the
+#    tarball `pack` made, with no install and no scripts.
+# Actions are pinned to commit SHAs (tag noted beside each).
+name: publish
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+  packages: read
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The tag names the package version and a commit on main
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match package.json version ${version} (expected v${version})"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "${GITHUB_SHA}" origin/main; then
+            echo "::error::tag ${GITHUB_REF_NAME} points at ${GITHUB_SHA}, which is not on main"
+            exit 1
+          fi
+      - name: Pack before anything is installed, and allow only known files
+        # The repository illustrations are all rights reserved and must never
+        # ship: the only image allowed is the shield (CC BY 4.0).
+        run: |
+          npm pack --ignore-scripts --json > pack.json
+          node -e '
+            const [{ filename, files }] = require("./pack.json");
+            const allowed = [
+              /^(LICENSE|NOTICE|LICENSING\.md|README\.md|REUSE\.toml|package\.json)$/,
+              /^LICENSES\/[A-Za-z0-9.-]+\.txt$/,
+              /^assets\/INVENTORY\.yaml$/,
+              /^assets\/shield\/open-kitty-shield\.svg$/,
+              /^doc-kitty\/[a-z-]+\.(css|ts)$/,
+              /^fonts\/fonts\.css$/,
+              /^fonts\/(dinish|jetbrains-mono)\/([A-Za-z-]+\.woff2|OFL\.txt|AUTHORS\.txt)$/,
+              /^tokens\/tokens\.(css|json)$/,
+            ];
+            const bad = files.map((f) => f.path).filter((p) => !allowed.some((r) => r.test(p)));
+            if (bad.length) { console.error("::error::not allowed in the package: " + bad.join(", ")); process.exit(1); }
+            console.log(filename + ": " + files.length + " files, all allowed");
+          '
+          mv "$(node -p "require('./pack.json')[0].filename")" package.tgz
+          sha256sum package.tgz
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: package
+          path: package.tgz
+          if-no-files-found: error
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: '@open-kitty'
+      - run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: pnpm check
+      - uses: fsfe/reuse-action@bb774aa972c2a89ff34781233d275075cbddf542 # v5
+      - run: pnpm build:site
+      - run: pnpm build:site:neutral
+      - run: pnpm check:sites
+  publish:
+    needs: [pack, verify]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: package
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: '@open-kitty'
+      - run: sha256sum package.tgz
+      - run: npm publish ./package.tgz --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

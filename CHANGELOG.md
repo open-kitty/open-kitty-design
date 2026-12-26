@@ -20,6 +20,10 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   boundary that meets 3:1 (WCAG 1.4.11) on the page and both surfaces, checked
   by `check:contrast`. Guidance: draw the focus ring with the opaque
   `--ok-color-focus`, never at partial alpha. Additive: no token is renamed.
+- A `publish` workflow: pushing the tag `v<version>` on `main` packs the
+  tarball before any install, allows only the package's known files (the
+  shield is the only image), runs the CI checks and publishes to GitHub
+  Packages. The Operator pushes the tag.
 
 ### Changed
 
