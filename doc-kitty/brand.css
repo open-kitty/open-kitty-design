@@ -32,9 +32,11 @@ header.header {
   text-decoration-thickness: 2px;
 }
 
-/* Inline code sits on the inset surface, in the mono face. */
+/* Inline code sits on the inset surface, in the mono face, at a size that
+   matches DINish's x-height (the default 0.75rem read small beside 1rem text). */
 :where(.sl-markdown-content) :not(pre) > code {
   font-family: var(--dk-font-mono);
+  font-size: 0.875em;
   background: var(--dk-color-surface-inset);
   border-radius: var(--dk-radius-sm);
   padding: 0.1em 0.35em;

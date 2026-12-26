@@ -2,3 +2,6 @@ node_modules/
 dist/
 dist-*/
 .astro/
+
+# Spec Kitty local runtime state (the Op record is kept in kitty-ops/)
+.kittify/events/

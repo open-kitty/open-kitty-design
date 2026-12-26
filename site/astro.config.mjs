@@ -15,7 +15,16 @@ const BASE = `/${REPO}`;
 const OUT_DIR = process.env.DK_OUTDIR ? `./${process.env.DK_OUTDIR}` : undefined;
 const BRANDED = process.env.OK_THEME !== 'off';
 
-const theme = BRANDED ? (await import('@open-kitty/design/doc-kitty')).openKittyTheme : undefined;
+// The branded build layers this site's own page layout (src/site.css: the
+// homepage and Art direction blocks) over the Open Kitty theme, as any consumer
+// site would. It is not part of the package.
+const theme = BRANDED
+  ? {
+      name: 'open-kitty-design-site',
+      extends: (await import('@open-kitty/design/doc-kitty')).openKittyTheme,
+      customCss: ['./src/site.css'],
+    }
+  : undefined;
 
 export default defineConfig({
   site: SITE,

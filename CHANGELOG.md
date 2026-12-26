@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to `@open-kitty/design` and its guidance site. The format
+follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+
+- **Art direction** page (`docs/context/art-direction.md`): Purple Paws, the
+  functional, illustrative and ceremonial kinds of visual, and the shield as
+  everyday mark beside the coat of arms as ceremonial emblem. Linked from
+  Identity and the homepage.
+- A visual introduction on the guidance site's homepage: the repository
+  illustration, the shield, the motto, the creed, the brand palette and the
+  entry points to the guides.
+- The repository's Purple Paws README banner (`.github/assets/readme-banner.png`),
+  all rights reserved and outside the package (`LicenseRef-OpenKitty-AllRightsReserved`).
+- `--ok-color-border-control` (light `#8A7B84`, dark `#86737F`): a form-control
+  boundary that meets 3:1 (WCAG 1.4.11) on the page and both surfaces, checked
+  by `check:contrast`. Guidance: draw the focus ring with the opaque
+  `--ok-color-focus`, never at partial alpha. Additive: no token is renamed.
+
+### Changed
+
+- The guidance site (not the overlay) narrows its content column to 40rem
+  (`--dk-width-content`): long paragraphs measure 68–84 characters a line,
+  down from 95–100 at 1440px wide.
+- The guidance site serves the banner as a WebP copy for page weight; the PNG
+  is the master.
+- Doc Kitty overlay: inline code is 0.875em instead of 0.75rem, to match DINish's x-height.
+- `check:sites` looks for the shield logo in the header only, so content
+  images of the shield do not count as theme leakage.

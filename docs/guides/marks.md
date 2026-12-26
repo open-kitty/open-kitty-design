@@ -2,7 +2,7 @@
 title: "Marks"
 description: "The Open Kitty shield: when to use it, how to credit it, and what not to do with it."
 doc_status: active
-updated: 2026-12-25T00:00:00Z
+updated: 2026-12-26T00:00:00Z
 kind: Reference
 authors:
   - process:claude-code
@@ -35,10 +35,15 @@ endorses something it did not. See
 - Minimum size: 24px tall on screen. Below that, use the project name alone.
 - Alt text, where the shield is not decorative: "Open Kitty shield".
 
-## Not in this package yet
+The shield is the everyday mark; the full coat of arms is ceremonial. See
+[Art direction](../context/art-direction.md).
 
-The organisation card, the repository banners and social previews stay in
-[open-kitty/.github](https://github.com/open-kitty/.github/tree/main/assets).
-They are finished images with no declared licence yet, and no consumer needs
-them from here. A social-card image for documentation sites is
+## Not in this package
+
+The organisation card, the repository banners and the social previews are
+illustrations, not marks. They live in
+[open-kitty/.github](https://github.com/open-kitty/.github/tree/main/assets),
+and the repository illustrations are all rights reserved, so they are never
+packaged. This repository shows its own banner from `.github/assets/`, outside
+the package. A social-card image for documentation sites is
 [follow-up work](../plans/follow-up.md).

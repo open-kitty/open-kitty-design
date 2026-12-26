@@ -2,7 +2,7 @@
 title: "Colour"
 description: "The Open Kitty palette: warm neutral surfaces, the shield's purple and gold as accents, in light and dark."
 doc_status: active
-updated: 2026-12-25T00:00:00Z
+updated: 2026-12-26T00:00:00Z
 kind: Reference
 authors:
   - process:claude-code
@@ -39,6 +39,7 @@ dark value, and switches with the mode.
 | `--ok-color-surface-1` | Raised surface (cards) | <span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:middle;border:1px solid #8888;background:#FFFDF8"></span> `#FFFDF8` | <span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:middle;border:1px solid #8888;background:#271B24"></span> `#271B24` |
 | `--ok-color-surface-2` | Recessed surface | <span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:middle;border:1px solid #8888;background:#F3EDE0"></span> `#F3EDE0` | <span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:middle;border:1px solid #8888;background:#2E212B"></span> `#2E212B` |
 | `--ok-color-border` | Hairlines | <span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:middle;border:1px solid #8888;background:#E2D8C5"></span> `#E2D8C5` | <span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:middle;border:1px solid #8888;background:#3F2F3B"></span> `#3F2F3B` |
+| `--ok-color-border-control` | Boundaries of form controls (inputs, checkboxes, selects); 3:1 or better on page and surfaces | <span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:middle;border:1px solid #8888;background:#8A7B84"></span> `#8A7B84` | <span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:middle;border:1px solid #8888;background:#86737F"></span> `#86737F` |
 | `--ok-color-text` | Body text | <span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:middle;border:1px solid #8888;background:#2B2028"></span> `#2B2028` | <span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:middle;border:1px solid #8888;background:#E8E0D8"></span> `#E8E0D8` |
 | `--ok-color-text-strong` | Headings | <span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:middle;border:1px solid #8888;background:#170E10"></span> `#170E10` | <span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:middle;border:1px solid #8888;background:#FCF8ED"></span> `#FCF8ED` |
 | `--ok-color-text-muted` | Secondary text | <span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:middle;border:1px solid #8888;background:#65565F"></span> `#65565F` | <span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:middle;border:1px solid #8888;background:#B4A6AE"></span> `#B4A6AE` |
