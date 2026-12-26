@@ -2,7 +2,7 @@
 title: "Follow-up work"
 description: "The scoped next steps after the initial package, by repository."
 doc_status: active
-updated: 2026-12-25T00:00:00Z
+updated: 2026-12-26T00:00:00Z
 kind: Planning
 authors:
   - process:claude-code
@@ -17,8 +17,9 @@ universal gate.
 
 1. **Publish 0.1.0 to GitHub Packages**, once the repository exists and the
    Operator approves a release.
-2. **CI**: run `pnpm check`, both site builds and `pnpm check:sites` on every
-   pull request; deploy the branded site to Pages from `main`.
+2. **Pages**: `.github/workflows/pages.yml` deploys the branded site after
+   `ci` succeeds on `main`. It needs Pages enabled with GitHub Actions as its
+   source.
 3. **A social-card image** (1200×630 PNG) for documentation sites, made from
    the shield and DINish.
 4. **Code blocks**: Doc Kitty's code frames (Expressive Code) keep their own

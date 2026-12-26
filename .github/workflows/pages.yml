@@ -1,0 +1,62 @@
+# Deploys the brand-guidance site (site/, the Open Kitty theme) to GitHub Pages
+# at https://open-kitty.github.io/open-kitty-design/.
+#
+# It runs only after the `ci` workflow succeeds for a push to main, and builds
+# exactly the commit CI checked, so a commit that fails CI (tokens, contrast,
+# inventory, reuse lint, either site build or check:sites) never goes live.
+# workflow_dispatch redeploys the current main by hand.
+# Needs Pages enabled with "GitHub Actions" as its source (repository settings).
+name: pages
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: '@open-kitty'
+      - run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: pnpm build:site
+        env:
+          DK_PUBLISH_DRAFTS: 'off'
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # Only this job can write to Pages; the build job, which runs pnpm install,
+    # holds read-only permissions.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
