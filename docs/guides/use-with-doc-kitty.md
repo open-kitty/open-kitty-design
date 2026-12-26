@@ -22,11 +22,11 @@ Both packages are on GitHub Packages. With the registry set up as in Doc Kitty's
 [consumer setup guide](https://open-kitty.github.io/doc-kitty/guides/consumer-setup/):
 
 ```sh
-pnpm add @open-kitty/design @open-kitty/doc-toolkit@0.9.0
+pnpm add @open-kitty/design @open-kitty/doc-toolkit@0.9.1
 ```
 
 This package works with Doc Kitty **0.9.x** (`>=0.9.0 <0.10.0`; tested with
-0.9.0, the only 0.9 release so far). It does not declare
+0.9.0 and 0.9.1). It does not declare
 Doc Kitty as a dependency, not even an optional peer, so installing it never
 pulls in Doc Kitty or Astro: GitHub Packages drops `peerDependenciesMeta`, and an
 optional peer would be installed into every consumer. Your site installs Doc

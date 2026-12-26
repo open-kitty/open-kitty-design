@@ -5,6 +5,12 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- The brand-guidance site builds on Doc Kitty 0.9.1 (was 0.9.0), and the
+  [Doc Kitty guide](docs/guides/use-with-doc-kitty.md) installs 0.9.1 and says the
+  package is tested with 0.9.0 and 0.9.1. The package itself is unchanged.
+
 ## [0.1.1]
 
 ### Fixed
