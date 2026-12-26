@@ -2,7 +2,7 @@
 title: "Use it in a Doc Kitty site"
 description: "Give a Doc Kitty documentation site the Open Kitty look by installing this package and passing its theme."
 doc_status: active
-updated: 2026-12-25T00:00:00Z
+updated: 2026-12-26T00:00:00Z
 kind: How-To
 authors:
   - process:claude-code
@@ -24,6 +24,19 @@ Both packages are on GitHub Packages. With the registry set up as in Doc Kitty's
 ```sh
 pnpm add @open-kitty/design @open-kitty/doc-toolkit@0.9.0
 ```
+
+This package works with Doc Kitty **0.9.x** (`>=0.9.0 <0.10.0`; tested with
+0.9.0, the only 0.9 release so far). It does not declare
+Doc Kitty as a dependency, not even an optional peer, so installing it never
+pulls in Doc Kitty or Astro: GitHub Packages drops `peerDependenciesMeta`, and an
+optional peer would be installed into every consumer. Your site installs Doc
+Kitty itself; this page states the range, and the changelog says when it
+changes.
+
+Run `astro build` from the site's folder, where Doc Kitty is installed. The
+theme finds Doc Kitty from there to set the shield as favicon; if it cannot (for
+example with `astro build --root site` from elsewhere), the build warns and the
+site keeps Doc Kitty's default favicon.
 
 ## 2. Pass the theme
 

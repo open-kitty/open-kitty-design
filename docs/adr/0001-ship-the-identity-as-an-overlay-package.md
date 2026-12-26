@@ -37,9 +37,12 @@ default.
    shield, guidance, and a Doc Kitty theme overlay.
 2. The tokens are framework-neutral CSS custom properties, generated from one
    JSON source, with light and dark values and a contrast check.
-3. The Doc Kitty overlay uses only Doc Kitty's published theme contract. Doc
-   Kitty is an optional peer dependency of this package. Doc Kitty itself never
-   depends on this package.
+3. The Doc Kitty overlay uses only Doc Kitty's published theme contract. This
+   package declares no dependency on Doc Kitty, not even an optional peer (amended
+   26 December 2026, for 0.1.1: GitHub Packages drops `peerDependenciesMeta`, so
+   the optional peer was installed into every consumer). The supported Doc Kitty
+   range is documented in the guide. Doc Kitty itself never depends on this
+   package.
 4. Consumers install the package from GitHub Packages. No consumer reads a
    sibling checkout, and assets are not copied into consumers without a reason.
 5. Shared components come later, when a second consumer needs them.

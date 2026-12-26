@@ -2,7 +2,7 @@
 title: "Distribution"
 description: "One package, consumed by composition. Doc Kitty never depends on it; Open Kitty sites compose the two."
 doc_status: active
-updated: 2026-12-25T00:00:00Z
+updated: 2026-12-26T00:00:00Z
 kind: Explanation
 authors:
   - process:claude-code
@@ -24,7 +24,7 @@ flowchart LR
   SITE --> OKD
   APP --> OKD
   NEUTRAL --> DK
-  OKD -. "optional peer, type only" .-> DK
+  OKD -. "type only, undeclared" .-> DK
 ```
 
 Arrows point from what depends to what it depends on.
@@ -45,8 +45,11 @@ The package is published to GitHub Packages, like Doc Kitty.
 1. **Doc Kitty never depends on this package.** It stays independently usable,
    neutral by default. A site that wants the Open Kitty look composes the two.
 2. **No cycle.** This package's Doc Kitty entry point uses only Doc Kitty's
-   published theme contract, and only as an optional peer dependency (a type
-   import, erased at build). Its tokens, fonts and shield need nothing.
+   published theme contract, through a type import erased at build. It declares
+   no dependency on Doc Kitty: the site installs Doc Kitty, and the
+   [guide](../guides/use-with-doc-kitty.md) states the supported range. (An
+   optional peer would not stay optional: GitHub Packages drops
+   `peerDependenciesMeta`.) Its tokens, fonts and shield need nothing.
 3. **No sibling checkouts.** Consumers install the package from the registry.
    Nothing reads a neighbouring clone.
 4. **Assets are distributed, not copied.** A consumer references the files in

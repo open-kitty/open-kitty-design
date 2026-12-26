@@ -5,6 +5,21 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.1]
+
+### Fixed
+
+- Installing the package no longer pulls in Doc Kitty and its Astro toolchain
+  (about 700 packages). 0.1.0 declared `@open-kitty/doc-toolkit` as an optional
+  peer, but GitHub Packages drops `peerDependenciesMeta` from its registry
+  metadata, so npm and pnpm installed the peer as required. The package now
+  declares no dependency on Doc Kitty; the supported range (0.9.x,
+  `>=0.9.0 <0.10.0`) is in the Doc Kitty guide. To place the favicon, the
+  overlay looks the toolkit up from the build's working directory, then its own
+  location, and warns if neither finds it.
+
+## [0.1.0] - 2026-12-26
+
 ### Added
 
 - **Art direction** page (`docs/context/art-direction.md`): Purple Paws, the

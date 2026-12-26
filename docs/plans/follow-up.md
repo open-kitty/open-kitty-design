@@ -52,11 +52,12 @@ universal gate.
 
 ## Doc Kitty (doc-kitty#533)
 
-1. and 2. **In review as doc-kitty#534**: export `DocKittyTheme` from
-   `@open-kitty/doc-toolkit/config`, and resolve a theme's `assets.favicon`
-   from the consumer's project as well as the toolkit. Once a release carries
-   it, drop this package's derived type and `faviconForDocKitty()` workaround
-   and raise the peer floor.
+1. and 2. **Merged as doc-kitty#534, not yet released**: export
+   `DocKittyTheme` from `@open-kitty/doc-toolkit/config`, and resolve a theme's
+   `assets.favicon` from the consumer's project as well as the toolkit. Once a
+   Doc Kitty release carries it, drop this package's derived type and
+   `faviconForDocKitty()` workaround and update the supported Doc Kitty range
+   in the Doc Kitty guide.
 3. An ADR that records composition with an external brand package, amending
    ADR-0011 for brand themes.
 4. Move Doc Kitty's own sites to the Open Kitty theme, by depending on this

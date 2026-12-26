@@ -9,15 +9,20 @@
  *   import { openKittyTheme } from '@open-kitty/design/doc-kitty';
  *   defineDocKittyIntegrations({ ..., theme: openKittyTheme });
  *
- * The type import is erased at build time; `@open-kitty/doc-toolkit` is an
- * optional peer dependency, needed only by sites that use this entry point.
+ * The type import is erased at build time. This package declares no dependency
+ * on `@open-kitty/doc-toolkit`, not even an optional peer: GitHub Packages drops
+ * `peerDependenciesMeta`, so a peer would be installed into every consumer. A
+ * site that uses this entry point installs Doc Kitty itself; the supported range
+ * is in docs/guides/use-with-doc-kitty.md.
  */
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { DocKittyOptions } from '@open-kitty/doc-toolkit/config';
 
 // Doc Kitty 0.9 does not export `DocKittyTheme` by name; this is the same type,
-// read from the published options (follow-up: export it from /config).
+// read from the published options. doc-kitty#534 exports it (merged, not yet
+// released); switch to it once a Doc Kitty release carries #534.
 type DocKittyTheme = NonNullable<DocKittyOptions['theme']>;
 
 const SHIELD = fileURLToPath(new URL('../assets/shield/open-kitty-shield.svg', import.meta.url));
@@ -27,15 +32,33 @@ const SHIELD = fileURLToPath(new URL('../assets/shield/open-kitty-shield.svg', i
  * from its own module (lib/favicon.ts): a package specifier must be visible from
  * the toolkit, and a path is read relative to the toolkit's lib folder; an
  * absolute path is taken as a public URL. So give it the shield's path relative
- * to that folder. Follow-up for Doc Kitty: resolve from the consumer instead.
+ * to that folder.
+ *
+ * This package does not depend on the toolkit, so it is looked up first from the
+ * build's working directory (the site's folder when `astro build` runs there),
+ * then from this package's own location. A theme object cannot see Astro's
+ * `--root`, so a build started from another folder may find neither: the site
+ * then gets Doc Kitty's default favicon, and this warns rather than failing.
+ *
+ * The workaround can go once a Doc Kitty release carries doc-kitty#534 (merged,
+ * not yet released), which resolves a theme favicon from the consumer's project.
  */
 function faviconForDocKitty(): string | undefined {
-  try {
-    const toolkitLib = path.dirname(fileURLToPath(import.meta.resolve('@open-kitty/doc-toolkit/config')));
-    return path.relative(toolkitLib, SHIELD);
-  } catch {
-    return undefined;
+  const lookups = [path.join(process.cwd(), 'package.json'), fileURLToPath(import.meta.url)];
+  for (const from of lookups) {
+    try {
+      const toolkitConfig = createRequire(from).resolve('@open-kitty/doc-toolkit/config');
+      return path.relative(path.dirname(toolkitConfig), SHIELD);
+    } catch {
+      // Not visible from here; try the next place.
+    }
   }
+  console.warn(
+    '[@open-kitty/design] could not find @open-kitty/doc-toolkit from the working directory ' +
+      `(${process.cwd()}) or from this package, so the Open Kitty favicon is not set. ` +
+      "Run the build from the site's folder, where Doc Kitty is installed.",
+  );
+  return undefined;
 }
 
 export const openKittyTheme: DocKittyTheme = {
