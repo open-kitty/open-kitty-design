@@ -1,2 +1,7 @@
 packages:
   - site
+minimumReleaseAgeExclude:
+  # Temporary: doc-toolkit 0.9.1 was published 2026-12-26 17:03Z, inside pnpm 11's
+  # default one-day minimumReleaseAge. Remove this entry after 2026-12-27 17:04Z,
+  # when the release clears the age gate.
+  - '@open-kitty/doc-toolkit@0.9.1'
