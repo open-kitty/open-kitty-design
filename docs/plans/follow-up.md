@@ -15,8 +15,8 @@ universal gate.
 
 ## This repository
 
-1. **Publish 0.1.0 to GitHub Packages**, once the repository exists and the
-   Operator approves a release.
+1. **Publish 0.1.0 to GitHub Packages**: pushing the tag `v0.1.0` on `main`
+   runs `.github/workflows/publish.yml`. The Operator pushes the tag.
 2. **Pages**: `.github/workflows/pages.yml` deploys the branded site after
    `ci` succeeds on `main`. It needs Pages enabled with GitHub Actions as its
    source.

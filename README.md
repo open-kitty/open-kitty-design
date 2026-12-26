@@ -46,6 +46,14 @@ pnpm check:sites         # branded build is branded; neutral build has no trace 
 Installing `@open-kitty/doc-toolkit` needs a GitHub token with `read:packages`
 in `~/.npmrc` (see Doc Kitty's consumer setup guide).
 
+## Release
+
+Pushing a tag `v<version>` (the `version` in `package.json`, on a commit on
+`main`) runs [`publish`](./.github/workflows/publish.yml). It packs the
+tarball before installing anything, refuses any file not on its allowlist (the
+shield is the only image), repeats the CI checks, and publishes that tarball to
+GitHub Packages only. The Operator pushes the tag.
+
 ## Licensing
 
 Code and tokens: MIT. Docs: CC BY 4.0. Fonts: OFL-1.1. Shield: CC BY 4.0.
