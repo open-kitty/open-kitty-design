@@ -1,0 +1,9 @@
+All rights reserved.
+
+Copyright (c) 2026 the Open Kitty contributors.
+
+The Open Kitty repository illustrations (README banners and social previews)
+are displayed in Open Kitty's own repositories and sites only. No licence to
+copy, modify, redistribute or reuse them is granted, and they are not covered
+by the MIT, CC BY 4.0 or OFL-1.1 licences that apply to other files in this
+repository. They are not part of any distributed package.

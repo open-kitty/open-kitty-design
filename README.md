@@ -1,3 +1,5 @@
+<img src=".github/assets/readme-banner.png" alt="Open Kitty Design: two cat artisans select purple and gold colour swatches and work at a brass printing press, with the Open Kitty shield." width="100%">
+
 # Open Kitty Design
 
 Open Kitty's visual identity, as one small package:
@@ -9,7 +11,10 @@ Open Kitty's visual identity, as one small package:
 - **The Open Kitty shield**, CC BY 4.0.
 - **A Doc Kitty theme overlay** through Doc Kitty's published theme contract.
 - **Brand guidance**, in [`docs/`](./docs/README.md), published as a Doc Kitty
-  site built with the overlay.
+  site built with the overlay at
+  [open-kitty.github.io/open-kitty-design](https://open-kitty.github.io/open-kitty-design/),
+  including the [art direction](./docs/context/art-direction.md) for Open
+  Kitty's illustrations.
 
 Doc Kitty does not depend on this package. Open Kitty documentation sites
 compose the two. See [Distribution](./docs/architecture/distribution.md).
@@ -44,4 +49,5 @@ in `~/.npmrc` (see Doc Kitty's consumer setup guide).
 ## Licensing
 
 Code and tokens: MIT. Docs: CC BY 4.0. Fonts: OFL-1.1. Shield: CC BY 4.0.
+The banner above is all rights reserved and is not in the package.
 REUSE-compliant (`reuse lint`). See [LICENSING.md](./LICENSING.md) and the [asset inventory](./assets/INVENTORY.yaml).

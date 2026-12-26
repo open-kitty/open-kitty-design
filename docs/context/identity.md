@@ -2,11 +2,12 @@
 title: "Identity"
 description: "What the Open Kitty look is for, what it should feel like, and the principles behind it."
 doc_status: active
-updated: 2026-12-25T00:00:00Z
+updated: 2026-12-26T00:00:00Z
 kind: Explanation
 authors:
   - process:claude-code
 related:
+  - context/art-direction
   - guides/colour
   - guides/typography
 ---
@@ -24,8 +25,10 @@ licence.
 long time, so readability comes first. The cosiness comes from warm surfaces,
 like paper by lamplight, and from the shield's purple and gold, used sparingly.
 
-The repository banners set the mood: a library at night, plum shadows, gold
-light. The interface takes the palette from them, not the detail.
+The repository illustrations set the mood: a makers' workshop at night, plum
+shadows, gold lamplight. The interface takes the palette from them, not the
+detail. What the illustrations picture, and how they differ from the interface,
+is in [Art direction](./art-direction.md).
 
 ## Principles
 
@@ -34,7 +37,8 @@ light. The interface takes the palette from them, not the detail.
    the header in both. Large areas of saturated colour are for marks, not pages.
 2. **Flat colour.** No gradients, glows or glassy effects. A thin rule or a
    change of surface does the work a gradient usually does. The shield keeps
-   its own shading: it is artwork.
+   its own shading, and illustrations keep theirs: they are artwork
+   ([Art direction](./art-direction.md)).
 3. **Readable first.** Every text colour meets WCAG 2.2 AA on the surfaces it
    is used on, in both modes, and a script checks it.
 4. **Both modes are first-class.** Light is warm paper; dark is deep plum. Each

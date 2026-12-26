@@ -21,13 +21,34 @@ universal gate.
    `ci` succeeds on `main`. It needs Pages enabled with GitHub Actions as its
    source.
 3. **A social-card image** (1200×630 PNG) for documentation sites, made from
-   the shield and DINish.
-4. **Code blocks**: Doc Kitty's code frames (Expressive Code) keep their own
-   blue-grey palette; map them to the Open Kitty surfaces.
-5. **Body size**: DINish sets slightly smaller than the system face at the same
-   size. Check reading comfort with readers before adjusting the scale.
+   the shield and DINish. It must not reuse the all-rights-reserved
+   illustrations if it ships in the package.
+4. **Code blocks** (#6): Doc Kitty's code frames (Expressive Code) keep their
+   own blue-grey palette. Their syntax colours meet AA (measured 26 December
+   2026: 5.5:1 or more in both modes), so this is a look issue, not an
+   accessibility one. It waits on a Doc Kitty hook (below).
+5. **Body size**: checked 26 December 2026. DINish's x-height matches the
+   system face's closely, so the scale stays; inline code is now 0.875em. The
+   measure was too long (95–100 characters at 1440px). This site narrows its
+   own column to 40rem (68–84 characters). Check that with readers, then decide
+   whether the overlay sets it for every Open Kitty site; mind
+   `--dk-width-band` (50rem), which a narrower column clamps.
 6. **Ask before adding**: a Fira Code alternative, more DINish weights, or the
-   organisation card and banners. Each needs a consumer first.
+   organisation card. Each needs a consumer first. This repository's own
+   README banner is displayed from `.github/assets/` and is not packaged.
+7. **Social preview**: set by hand in the repository settings, from
+   `open-kitty/.github` `assets/repositories/open-kitty-design/open-kitty-design-social-preview.png`
+   (1280×640, 814,819 bytes, sha256 `43a3a5dd…a16d99`).
+8. **Application tokens** (Pack Composer's findings, 26 December 2026,
+   confirmed by measurement): `border` is 1.33:1 (light) and 1.47:1 (dark) on
+   the page, `border-strong` 1.78:1 and 2.13:1, so neither can be a form
+   control's only edge (WCAG 1.4.11 needs 3:1). Added
+   `--ok-color-border-control`, 3:1 or more on every surface (lowest:
+   3.14:1 light and 3.20:1 dark, on `surface-inset`).
+   The focus ring at shadcn's 50% opacity is 2.79:1 on the light page; the
+   guides now say to draw it opaque, and the shadcn example maps `--input`.
+9. Open issues stay as filed: slide decks (#9), Sonar (#8), site footer (#7),
+   diagrams (#5), Javadoc stylesheet (#4), Persona pages (#3).
 
 ## Doc Kitty (doc-kitty#533)
 
@@ -42,6 +63,16 @@ universal gate.
    package in `site/` and `example/` only, never in the toolkit package.
 5. Retire the Spec Kitty theme, or keep it opt-in with Swansea removed and the
    licence comments corrected, as #533 proposes.
+6. **A supported way for a theme to style code frames** (this repository's
+   #6): today only Expressive Code's internal `--ec-*` variables reach them.
+7. **Page-format and machine links** (`.dk-page-formats`, `.dk-machine-links`)
+   set no link colour, so they show the browser's default blue under every
+   theme, neutral included. They should take `--dk-color-text-accent` or
+   `--dk-color-text-muted`.
+8. **OKF export image links**: the bundle rewrites a relative image to an
+   absolute site URL (`…/assets/shield/open-kitty-shield.svg`,
+   `…/.github/assets/readme-banner.png`) that the site does not serve, so the
+   images 404 from the bundle. Link to the served copy instead.
 
 ## Open Packs (open-packs#509)
 
@@ -60,7 +91,7 @@ switched, so both describe the same faces.
 ## open-kitty/.github (.github#7)
 
 1. Record the shield's CC BY 4.0 licence there too, with the trademark note.
-2. Link or summarise the logo permission.
+2. State the original kitty logo's basis in the neutral form only: "used with permission of Spec Kitty, Inc.; the basis is held in restricted records".
 3. Decide whether the card and banners move here.
 
 ## Charter (spec-kitty-charter#887)

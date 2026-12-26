@@ -70,8 +70,7 @@ groups:
     notes: >-
       A hand-drawn vector reconstruction of the approved ceremonial crest
       (open-kitty/.github assets/README.md). The original kitty logo it
-      descends from is "retained with permission" for lineage use; the written
-      permission is not linked (open-kitty/.github#7).
+      descends from is used with permission of Spec Kitty, Inc.; the basis is held in restricted records.
     purpose: Logo and favicon of Open Kitty sites.
     files:
       - { path: assets/shield/open-kitty-shield.svg, sha256: 70874630f9e62ecbfb54c4f3831f4b8d3ba911e3c75c2a56666efc8c0140fa04 }

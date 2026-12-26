@@ -2,7 +2,7 @@
 title: "Use the tokens in an application"
 description: "Use the neutral --ok-* tokens in any web application, such as Pack Composer, without Doc Kitty."
 doc_status: active
-updated: 2026-12-25T00:00:00Z
+updated: 2026-12-26T00:00:00Z
 kind: How-To
 authors:
   - process:claude-code
@@ -60,10 +60,16 @@ A shadcn-style theme that defines its own custom properties (`--background`,
   --primary: var(--ok-color-accent);
   --primary-foreground: var(--ok-color-accent-text);
   --border: var(--ok-color-border);
+  --input: var(--ok-color-border-control);
   --ring: var(--ok-color-focus);
   --radius: var(--ok-radius-md);
 }
 ```
+
+Draw the ring opaque. shadcn's default `ring-ring/50` halves its opacity,
+which gives 2.79:1 on the light page, below the 3:1 minimum: use
+`ring-ring` (100%). `--border` is a decorative hairline; form controls take
+their edge from `--input`, which meets 3:1 ([Accessibility](./accessibility.md)).
 
 This package ships tokens and guidance only. Shared components (atoms,
 molecules) are not here yet: they come when a second application needs the

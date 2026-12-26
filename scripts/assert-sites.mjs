@@ -4,7 +4,9 @@
 //  - site/dist (branded) carries the Open Kitty tokens, fonts, logo and favicon;
 //  - site/dist-neutral carries none of them, so Doc Kitty's neutral default works
 //    with this package's theme left out.
-// Page text is not checked: the guidance pages mention DINish by name in both.
+// Page content is not checked: the guidance pages mention DINish by name and
+// show the shield and the banner as images in both builds. The logo check looks
+// only at the site title in the header.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,7 +28,7 @@ function inspect(dist) {
     dkMapped: /--dk-color-bg:\s*var\(--ok-color-bg\)/.test(css),
     fontFaces: /font-family:\s*["']?DINish/.test(css),
     fontFiles: assets.filter((f) => /^(DINish|JetBrainsMono)-.*\.woff2$/.test(f)).length,
-    shieldLogo: /<img[^>]+open-kitty-shield[^>]*>/.test(index),
+    shieldLogo: /class="site-title[^"]*"[^>]*>\s*<img[^>]+open-kitty-shield[^>]*>/.test(index),
     favicon: existsSync(join(dir, 'dk-theme-favicon.svg')),
   };
 }

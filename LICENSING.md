@@ -9,9 +9,10 @@ and checksum of every file that did not originate here.
 | Material | Where | Licence |
 |---|---|---|
 | Code, design tokens and stylesheets | everything not listed below | MIT ([`LICENSES/MIT.txt`](./LICENSES/MIT.txt), also [`LICENSE`](./LICENSE)) |
-| Documentation and brand guidance | `docs/`, `README.md`, this file, `NOTICE` | CC BY 4.0 ([`LICENSES/CC-BY-4.0.txt`](./LICENSES/CC-BY-4.0.txt)) |
+| Documentation and brand guidance | `docs/`, `README.md`, `CHANGELOG.md`, this file, `NOTICE` | CC BY 4.0 ([`LICENSES/CC-BY-4.0.txt`](./LICENSES/CC-BY-4.0.txt)) |
 | Typefaces: DINish, JetBrains Mono | `fonts/dinish/`, `fonts/jetbrains-mono/` | SIL Open Font License 1.1 ([`LICENSES/OFL-1.1.txt`](./LICENSES/OFL-1.1.txt); each face's own `OFL.txt` travels beside it) |
 | The Open Kitty shield | `assets/shield/` | CC BY 4.0, with the usage note below |
+| The repository illustration (README banner) | `.github/assets/` | All rights reserved ([`LICENSES/LicenseRef-OpenKitty-AllRightsReserved.txt`](./LICENSES/LicenseRef-OpenKitty-AllRightsReserved.txt)); not in the package |
 
 ## The documentation
 
@@ -39,5 +40,13 @@ name or the shield as marks of the Open Kitty community (CC BY 4.0, section
 in a way that suggests Open Kitty made or endorses something it did not, and do
 not stretch or recolour it.
 
-The shield descends from the original kitty logo, which Open Kitty retains with
-permission as part of its lineage ([open-kitty/.github `foundation/HISTORY.md`](https://github.com/open-kitty/.github/blob/main/foundation/HISTORY.md)).
+The shield descends from the original kitty logo, used with permission of Spec Kitty, Inc.; the basis is held in restricted records ([open-kitty/.github `foundation/HISTORY.md`](https://github.com/open-kitty/.github/blob/main/foundation/HISTORY.md)).
+
+## The repository illustration
+
+`.github/assets/readme-banner.png` is K3::Wayfarer's Purple Paws illustration
+for this repository: © the Open Kitty contributors, all rights reserved. It is
+displayed here, at the top of the README and on the guidance site, and carries
+no reuse licence. The CC BY 4.0 licence of the documentation does not extend to
+it, and it is not part of the `@open-kitty/design` package (`package.json`
+`files` leaves `.github/` out). See [Art direction](./docs/context/art-direction.md).

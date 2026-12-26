@@ -1,0 +1,106 @@
+/*
+ * This guidance site's own layout: its reading measure, and the homepage and
+ * Art direction blocks.
+ * Site-only: a consumer layer over openKittyTheme (astro.config.mjs), never
+ * part of the @open-kitty/design package. Tokens only, no literal colours.
+ */
+
+/* Reading measure, for this site only. At 1440px wide Doc Kitty's column was
+   816px and held 95-100 characters a line of DINish; at 40rem (640px), long
+   paragraphs measure 68-84. Whether the overlay should adopt it for every
+   Open Kitty site waits on a check with readers (docs/plans/follow-up.md). */
+:root {
+  --dk-width-content: 40rem;
+}
+
+/* Credit lines under illustrations: small, muted, close to the image. */
+.sl-markdown-content .site-credit {
+  margin-block-start: var(--dk-space-xs);
+  font-size: var(--dk-text-sm);
+  color: var(--dk-color-text-muted);
+}
+.sl-markdown-content .site-credit p {
+  margin: 0;
+}
+
+/* Illustrations are artwork: a soft corner, nothing else. */
+.sl-markdown-content img[src*='readme-banner'] {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--dk-radius-md);
+}
+
+/* The shield beside its text; stacked on narrow screens. */
+.sl-markdown-content .site-figure-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--dk-space-lg);
+}
+.sl-markdown-content .site-figure-row > p:first-child {
+  flex: 0 0 auto;
+  margin: 0;
+}
+.sl-markdown-content .site-figure-row > p:first-child img {
+  width: 7.5rem;
+  height: auto;
+}
+.sl-markdown-content .site-figure-row > div {
+  flex: 1 1 18rem;
+  margin: 0;
+}
+.sl-markdown-content .site-figure-row > div > :first-child {
+  margin-block-start: 0;
+}
+
+/* Motto and creed. */
+.sl-markdown-content .site-motto {
+  margin: 0;
+  font-family: var(--dk-font-display);
+  font-weight: var(--dk-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--dk-tracking-caps);
+  color: var(--dk-color-text-accent);
+}
+.sl-markdown-content .site-motto-gloss {
+  margin-block-start: var(--dk-space-2xs);
+  font-style: italic;
+  color: var(--dk-color-text-muted);
+}
+.sl-markdown-content .site-creed {
+  font-family: var(--dk-font-display);
+  font-size: var(--dk-text-xl);
+  line-height: var(--dk-leading-tight);
+  color: var(--dk-color-text-strong);
+}
+
+/* Palette swatches. */
+.sl-markdown-content .site-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: var(--dk-space-md);
+  padding: 0;
+  list-style: none;
+}
+.sl-markdown-content .site-swatches li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dk-space-2xs);
+  margin: 0;
+  font-weight: var(--dk-weight-medium);
+}
+.sl-markdown-content .site-swatches code {
+  font-size: var(--dk-text-xs);
+  font-weight: var(--dk-weight-normal);
+  color: var(--dk-color-text-muted);
+  background: none;
+  padding: 0;
+}
+.sl-markdown-content .site-swatch {
+  display: block;
+  height: 3.5rem;
+  border: 1px solid var(--dk-color-border-strong);
+  border-radius: var(--dk-radius-md);
+  background: var(--swatch);
+}

@@ -2,7 +2,7 @@
 title: "Typography"
 description: "DINish for text and headings, JetBrains Mono for code, and the type scale."
 doc_status: active
-updated: 2026-12-25T00:00:00Z
+updated: 2026-12-26T00:00:00Z
 kind: Reference
 authors:
   - process:claude-code
@@ -44,5 +44,13 @@ The package ships the weights it uses, and no more: DINish 400, 400 italic,
 
 Doc Kitty's default type scale (12 to 30px) and 4px spacing ramp are kept.
 Line height is 1.55 for body text (`--ok-leading-normal`) and 1.2 for headings.
+
+Body text stays at 16px. Measured in Chromium with canvas `measureText`,
+DINish's x-height is 0.51 em against 0.53 for Arial, while its average
+character is about a tenth narrower (0.41 em against 0.46), so a line holds
+more characters. On this site a 1440px-wide window gave an 816px column and
+95–100 characters a line; the site narrows its column to 40rem, where long
+paragraphs measure 68–84. The overlay sets inline code at 0.875em, so it
+matches DINish's x-height.
 Headings take a slight negative tracking (`--ok-tracking-display`); all-caps
 labels take positive tracking (`--ok-tracking-caps`, 0.08em).
