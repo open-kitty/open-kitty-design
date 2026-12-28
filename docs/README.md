@@ -15,8 +15,8 @@ authors:
 
 <div class="site-credit">
 
-Illustration by K3::Wayfarer. © the Open Kitty contributors, all rights
-reserved; shown here for display only. See [Art direction](./context/art-direction.md).
+Illustration by Stijn Dejongh, generated with OpenAI image tools. © the Open
+Kitty contributors, all rights reserved; shown here for display only. See [Art direction](./context/art-direction.md).
 
 </div>
 

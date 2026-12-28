@@ -44,8 +44,8 @@ The shield descends from the original kitty logo, used with permission of Spec K
 
 ## The repository illustration
 
-`.github/assets/readme-banner.png` is K3::Wayfarer's Purple Paws illustration
-for this repository: © the Open Kitty contributors, all rights reserved. It is
+`.github/assets/readme-banner.png` is the Purple Paws illustration for this
+repository, by Stijn Dejongh, generated with OpenAI image tools: © the Open Kitty contributors, all rights reserved. It is
 displayed here, at the top of the README and on the guidance site, and carries
 no reuse licence. The CC BY 4.0 licence of the documentation does not extend to
 it, and it is not part of the `@open-kitty/design` package (`package.json`

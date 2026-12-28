@@ -41,8 +41,8 @@ absent. This page summarises it.
   to `assets/shield/open-kitty-shield.svg` in `open-kitty/.github`, stays the
   vector master.
 - **Shown, not distributed.** `.github/assets/readme-banner.png` is this
-  repository's Purple Paws banner by K3::Wayfarer: © the Open Kitty
-  contributors, all rights reserved (Operator ruling, 26 December 2026). It is
+  repository's Purple Paws banner by Stijn Dejongh, generated with OpenAI
+  image tools: © the Open Kitty contributors, all rights reserved (Operator ruling, 26 December 2026). It is
   the approved file, unmodified: `open-kitty/.github` `d12abc4`,
   `assets/repositories/open-kitty-design/open-kitty-design-readme-banner.png`,
   1600×400, sha256 `6aac2733…139de11`. It is outside `assets/` and the

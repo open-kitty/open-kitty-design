@@ -18,8 +18,8 @@ related:
 
 <div class="site-credit">
 
-Illustration by K3::Wayfarer. © the Open Kitty contributors, all rights
-reserved. Shown here for display only: it is not covered by this site's CC BY
+Illustration by Stijn Dejongh, generated with OpenAI image tools. © the Open
+Kitty contributors, all rights reserved. Shown here for display only: it is not covered by this site's CC BY
 4.0 licence and is not part of the `@open-kitty/design` package.
 
 </div>
