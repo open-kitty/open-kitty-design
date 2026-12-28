@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "mission_slug": "open-door-overlay-01MAY60D",
+  "mission_id": "01MAY60DBN2K8144Z9C04VB8G4",
+  "mission_branch": "issue-15-open-door",
+  "target_branch": "issue-15-open-door",
+  "lanes": [
+    {
+      "lane_id": "lane-planning",
+      "wp_ids": [
+        "WP01",
+        "WP02"
+      ],
+      "write_scope": [
+        "CHANGELOG.md",
+        "doc-kitty/brand.css",
+        "doc-kitty/index.ts",
+        "doc-kitty/tokens.css",
+        "docs/guides/accessibility.md",
+        "docs/guides/colour.md",
+        "docs/guides/typography.md",
+        "docs/guides/use-with-doc-kitty.md",
+        "docs/plans/follow-up.md",
+        "package.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "scripts/check-contrast.mjs",
+        "site/package.json",
+        "site/src/site.css",
+        "tokens/tokens.css",
+        "tokens/tokens.json"
+      ],
+      "predicted_surfaces": [],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    }
+  ],
+  "computed_at": "2026-12-28T11:31:08.425070+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "planning_commit_sha": "d96a736cd3bc6e139ac58fd1f69b571b2255ae86"
+}

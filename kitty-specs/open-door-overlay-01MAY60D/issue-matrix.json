@@ -1,0 +1,41 @@
+{
+  "rows": {
+    "#534": {
+      "evidence_ref": "Released in doc-toolkit 0.10.0 (CHANGELOG); verified 28 Dec: favicon as a package specifier emits dk-theme-favicon.svg byte-identical to the shield",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": null,
+      "title": "doc-kitty#534: export DocKittyTheme; resolve a theme favicon from the consumer",
+      "verdict": "verified-already-fixed",
+      "wp": "WP02"
+    },
+    "#563": {
+      "evidence_ref": "open-kitty/doc-kitty#563, closed by the Doc Kitty PR (branch issue-562-open-door); this mission only styles its markup in doc-kitty/brand.css (WP01)",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "doc-kitty#563: Footer: visible headings for the site-resources and page-data link groups",
+      "verdict": "not-applicable",
+      "wp": "WP01"
+    },
+    "#564": {
+      "evidence_ref": "open-kitty/doc-kitty#564, closed by the Doc Kitty PR (branch issue-562-open-door); this mission only styles its markup in doc-kitty/brand.css (WP01)",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "doc-kitty#564: Tables: labelled scroll region, plus opt-in stacked rows on narrow screens",
+      "verdict": "not-applicable",
+      "wp": "WP01"
+    }
+  },
+  "schema_version": 1
+}
