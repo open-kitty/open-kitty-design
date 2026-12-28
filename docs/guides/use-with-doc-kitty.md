@@ -72,8 +72,8 @@ else: no component or slot is replaced.
   0.11)* A table marked `<!-- dk-table: stack -->` stacks its rows below
   30rem, so on a phone but not in the desktop column; the theme sets that
   breakpoint through its `tokens` and styles the row labels.
-- **Footer.** Underlined site links and the page-format pills; *(Doc Kitty
-  0.11)* the machine-data group headings.
+- **Footer.** Pills for both groups, the site resources and the page formats;
+  *(Doc Kitty 0.11)* the machine-data group headings.
 
 ## Adjust it for one site
 

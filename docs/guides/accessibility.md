@@ -51,7 +51,7 @@ leaves the panel, also in a right-to-left page.
 ## What the overlay adds
 
 - **Underlined links.** Prose links are underlined in every state; hover
-  thickens the line. The footer's site links are underlined too.
+  thickens the line.
 - **Focus.** One ring everywhere, in `--ok-color-focus`. With Doc Kitty 0.11, a
   table's scroll region takes focus with the keyboard and shows the ring.
 - **Targets.** Footer links and pills are at least 24px tall (WCAG 2.5.8), and
