@@ -1,10 +1,19 @@
 /*
  * Open Kitty overlay for Doc Kitty: presentation touches that tokens alone do
- * not reach. Kept small on purpose. Flat colour only: no gradients, no glows.
- * Every value comes from a --dk-* or --ok-* token.
+ * not reach. Flat colour only: no gradients, no glows. The chapter opener's
+ * panel is a flat translucent colour with a hard edge, drawn with gradient
+ * syntax but never fading. Every value comes from a
+ * --dk-* or --ok-* token, and sizes are relative (rem or em) except hairlines.
+ *
+ * It styles classes Doc Kitty or Starlight emit, and nothing else. Starlight's
+ * content rules sit in a cascade layer, so these unlayered rules win without
+ * raising specificity. Selectors for markup that Doc Kitty 0.11 adds (title
+ * backdrop, table regions, the machine-data footer) match nothing on 0.10.
  */
 
-/* Type: DINish for headings and the site title, a touch of negative tracking. */
+/* ===== Type ============================================================== */
+
+/* DINish for headings and the site title, a touch of negative tracking. */
 :where(.sl-markdown-content) :where(h1, h2, h3, h4),
 h1#_top,
 .site-title,
@@ -20,16 +29,49 @@ a.site-title {
 /* The header rests on a single gold hairline: the shield's edge, as a rule. */
 header.header {
   border-bottom: 1px solid var(--dk-color-border);
-  box-shadow: inset 0 -2px 0 0 var(--ok-color-gold);
+  box-shadow: inset 0 -0.125rem 0 0 var(--ok-color-gold);
 }
 
-/* Links: underlined, with room to breathe; the colour carries the brand. */
+/* ===== Reading =========================================================== */
+
+/* Heading rhythm: more room above a heading than below it, so each heading
+   reads as part of the text it introduces. */
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + h2:not(:where(.not-content *)) {
+  margin-top: 1.75em;
+}
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + h3:not(:where(.not-content *)) {
+  margin-top: 1.625em;
+}
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + :is(h4, h5, h6):not(:where(.not-content *)) {
+  margin-top: 1.5em;
+}
+.sl-markdown-content
+  :is(h2, h3, h4, h5, h6):not(:where(.not-content *))
+  + :not(a, strong, em, del, span, input, code, br, h1, h2, h3, h4, h5, h6, :where(.not-content *)) {
+  margin-top: var(--dk-space-xs);
+}
+
+/* Blockquotes: set off by a gold rule (a 3:1 mark), the text kept at full
+   contrast. Inside an aside, Starlight's tinted rule stays. */
+.sl-markdown-content blockquote:not(:where(.not-content *, .starlight-aside *)) {
+  margin-inline: 0;
+  padding-inline-start: var(--dk-space-md);
+  border-inline-start: 0.1875rem solid var(--ok-color-gold);
+  color: var(--dk-color-text);
+}
+.sl-markdown-content blockquote:not(:where(.not-content *)) > :first-child {
+  margin-top: 0;
+}
+
+/* Prose links: underlined in every state, never colour alone; hover thickens
+   the line. */
 :where(.sl-markdown-content) a:not(:where(.not-content *, [class])) {
-  text-decoration-thickness: 1px;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.0625em;
   text-underline-offset: 0.2em;
 }
 :where(.sl-markdown-content) a:not(:where(.not-content *, [class])):hover {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 0.125em;
 }
 
 /* Inline code sits on the inset surface, in the mono face, at a size that
@@ -42,16 +84,221 @@ header.header {
   padding: 0.1em 0.35em;
 }
 
-/* Focus: a ring set off from the surface, purple in light and gold in dark. */
+/* Focus: a ring set off from the surface, purple in light and gold in dark
+   (the opener holds no focusable element; its panel is always dark). */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--ok-color-focus);
-  outline-offset: 2px;
+  outline: 0.125rem solid var(--ok-color-focus);
+  outline-offset: 0.125rem;
   border-radius: var(--dk-radius-sm);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   :where(a) {
     transition: color var(--ok-motion-duration-fast) var(--ok-motion-easing),
+      background-color var(--ok-motion-duration-fast) var(--ok-motion-easing),
       text-decoration-thickness var(--ok-motion-duration-fast) var(--ok-motion-easing);
+  }
+}
+
+/* ===== Chapter opener (title_backdrop, doc-kitty#562) ====================
+ *
+ *   header.dk-title.dk-title--backdrop[data-dk-title-backdrop="page|default"]
+ *     .dk-title__art > img.dk-title__img
+ *     .dk-title__body > h1#_top, metadata-band host
+ *
+ * Doc Kitty owns the layout: the `dk-title` container, the grid, the switch to
+ * an overlay from 30rem, the 3:1 crop above the text below that, the fallback
+ * and print. The theme adds cosmetics only.
+ *
+ * Wide: the art fills the header, and the scrim token (doc-kitty/tokens.css) is
+ * a plum panel on the start side with a hard edge: flat colour, not a fade.
+ * The body's end padding keeps the text on the panel. The panel's colour is
+ * checked at its worst case (over white), so its text holds 4.5:1 over any
+ * image (tokens.json, check:contrast). If the image is missing, the plate
+ * shows. Narrow: the text sits on the page, in the page's colours.
+ */
+.dk-title--backdrop .dk-title__art {
+  background-color: var(--ok-color-opener-plate);
+}
+/* The subjects of the Open Kitty art sit at the end side, away from the
+   panel; a page's own `position` (an inline style) still wins. */
+:where(.dk-title--backdrop .dk-title__img) {
+  object-position: right center;
+}
+:where(.dk-title--backdrop .dk-title__img:dir(rtl)) {
+  object-position: left center;
+}
+
+/* Screen only: in print Doc Kitty hides the art and resets the body, and these
+   would otherwise win over its reset (same specificity, later). */
+@media screen {
+@container dk-title (min-width: 30rem) {
+  .dk-title--backdrop .dk-title__body {
+    /* Keeps the text on the panel. Restates Doc Kitty's 30rem switch: see
+       docs/plans/follow-up.md (Doc Kitty, opener and table hooks). */
+    padding-inline-end: calc(100% - var(--ok-opener-panel) + var(--dk-space-xl));
+    color-scheme: dark;
+  }
+  /* The panel follows the writing direction, as the padding does. */
+  .dk-title--backdrop .dk-title__body:dir(rtl) {
+    --dk-title-backdrop-scrim: linear-gradient(
+      to left,
+      var(--ok-color-opener-scrim) var(--ok-opener-panel),
+      transparent var(--ok-opener-panel)
+    );
+  }
+  .dk-title--backdrop .dk-title__body h1#_top {
+    font-size: var(--dk-text-3xl);
+    font-weight: var(--dk-weight-display);
+    line-height: var(--dk-leading-tight);
+  }
+  /* The gold rule under the title. */
+  .dk-title--backdrop .dk-title__body h1#_top::after {
+    content: '';
+    display: block;
+    inline-size: 3rem;
+    block-size: 0.1875rem;
+    margin-block-start: var(--dk-space-sm);
+    background: var(--ok-color-opener-rule);
+  }
+  /* The status pill: an outline in the status tone, which the word itself
+     names, so meaning never rests on the colour. */
+  .dk-title--backdrop .dk-band__status {
+    border: 1px solid currentColor;
+    background: transparent;
+    color: var(--ok-color-opener-neutral);
+  }
+  .dk-title--backdrop .dk-band__status--success {
+    color: var(--ok-color-opener-success);
+  }
+  .dk-title--backdrop .dk-band__status--warning {
+    color: var(--ok-color-opener-warning);
+  }
+  .dk-title--backdrop .dk-band__status--info {
+    color: var(--ok-color-opener-info);
+  }
+}
+}
+
+/* ===== Tables (doc-kitty#564) ============================================ */
+
+.sl-markdown-content table:not(:where(.not-content *)) {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+  padding: var(--dk-space-xs) var(--dk-space-sm);
+  vertical-align: top;
+}
+/* Hairline rules; inside an aside, Starlight's tinted ones stay. */
+.sl-markdown-content :is(th, td):not(:where(.not-content *, .starlight-aside *)) {
+  border-bottom: 1px solid var(--dk-color-border);
+}
+.sl-markdown-content thead th:not(:where(.not-content *, .starlight-aside *)) {
+  border-bottom-color: var(--dk-color-border-strong);
+}
+.sl-markdown-content th:not(:where(.not-content *)) {
+  background: var(--dk-color-surface-2);
+  color: var(--dk-color-text-strong);
+  font-weight: var(--dk-weight-semibold);
+  line-height: var(--dk-leading-tight);
+}
+.sl-markdown-content tbody th:not(:where(.not-content *)) {
+  background: transparent;
+}
+
+/* The scroll region: a focusable, labelled box (Doc Kitty's markup); the ring
+   is the focus rule above. */
+.dk-table-scroll {
+  scrollbar-color: var(--ok-color-border-control) transparent;
+  border-radius: var(--dk-radius-sm);
+}
+
+/* Stacked rows (a table marked `<!-- dk-table: stack -->`): Doc Kitty emits
+   the whole stacked state below `--dk-table-stack-below`, which the Open Kitty
+   theme sets to 30rem through its `tokens` (index.ts), so a 36rem desktop
+   column keeps the table. The label exists only while stacked, so this needs
+   no condition of its own. PROVISIONAL: the selector copies Doc Kitty's own
+   label rule so the colour and weight win by order, until Doc Kitty exposes
+   them as tokens (docs/plans/follow-up.md). */
+.sl-markdown-content .dk-table-scroll > table.dk-table--stack > tbody > tr > :is(td, th)[data-label]::before {
+  color: var(--dk-color-text-muted);
+  font-family: var(--dk-font-display);
+  font-size: var(--dk-text-xs);
+  font-weight: var(--dk-weight-bold);
+  letter-spacing: var(--dk-tracking-caps);
+  text-transform: uppercase;
+}
+
+/* ===== Footer: machine data (doc-kitty#563) ============================== */
+
+.dk-machine-data {
+  margin-block-start: var(--dk-space-xl);
+  padding-block-start: var(--dk-space-sm);
+  border-block-start: 1px solid var(--dk-color-border);
+}
+/* Doc Kitty sets the heading's size, caps and colour; the theme gives it the
+   display face. */
+.dk-machine-data .dk-machine-data__heading {
+  font-family: var(--dk-font-display);
+  font-weight: var(--dk-weight-bold);
+}
+
+/* Site resources: plain links, in the accent, underlined. The `[href]` lifts
+   these rules above Doc Kitty's scoped component styles (0,1,1), which load
+   later. */
+.dk-machine-links a[href] {
+  color: var(--dk-color-text-accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.0625em;
+  text-underline-offset: 0.2em;
+}
+.dk-machine-links a[href]:hover {
+  text-decoration-thickness: 0.125em;
+}
+.dk-machine-links a[href]:focus-visible {
+  outline-color: var(--ok-color-focus);
+}
+
+/* Pills: gold on subdued plum in dark, purple on parchment in light. Hover
+   fills, visited changes hue and quiets the edge, focus draws the ring: three
+   different looks. */
+.dk-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--ok-color-pill-border);
+  border-radius: var(--dk-radius-pill);
+  background: var(--ok-color-pill-bg);
+  color: var(--ok-color-pill-text);
+  font-size: var(--dk-text-xs);
+  font-weight: var(--dk-weight-medium);
+  line-height: var(--dk-leading-tight);
+}
+a.dk-pill[href] {
+  text-decoration: none;
+}
+/* A visited pill keeps its word at 4.5:1; its quieter edge is deliberate and
+   decorative (the word, not the edge, identifies the link). */
+a.dk-pill[href]:visited {
+  border-color: var(--ok-color-pill-visited-border);
+  color: var(--ok-color-pill-visited-text);
+}
+a.dk-pill[href]:hover {
+  border-color: var(--ok-color-pill-hover-bg);
+  background: var(--ok-color-pill-hover-bg);
+  color: var(--ok-color-pill-hover-text);
+}
+a.dk-pill[href]:focus-visible {
+  outline: 0.125rem solid var(--ok-color-focus);
+  outline-offset: 0.125rem;
+  border-radius: var(--dk-radius-pill);
+}
+
+/* Touch: larger targets for a coarse pointer (24px is the floor, WCAG 2.5.8). */
+@media (pointer: coarse) {
+  .dk-machine-links a[href],
+  a.dk-pill[href] {
+    min-block-size: 2.75rem;
   }
 }

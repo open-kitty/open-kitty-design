@@ -1,5 +1,5 @@
 /*
- * Open Kitty design tokens, version 0.1.0.
+ * Open Kitty design tokens, version 0.2.0.
  * GENERATED from tokens/tokens.json by scripts/build-tokens.mjs. Do not edit.
  *
  * Framework-neutral: any page can load this file and read --ok-* properties.
@@ -81,6 +81,21 @@
   --ok-color-diagram-edge: #74127F;
   --ok-color-diagram-subgraph-title: #4B0C61;
   --ok-color-diagram-cluster-fill: #F8F3E8;
+  --ok-color-opener-plate: #2A1022;
+  --ok-color-opener-scrim: #2A1022CC;
+  --ok-color-opener-text: #FCF8ED;
+  --ok-color-opener-rule: #F6C12B;
+  --ok-color-opener-success: #93CF9D;
+  --ok-color-opener-warning: #F0C46E;
+  --ok-color-opener-info: #8DC3E8;
+  --ok-color-opener-neutral: #C3B7BF;
+  --ok-color-pill-bg: #F3EDE0;
+  --ok-color-pill-text: #74127F;
+  --ok-color-pill-border: #74127F;
+  --ok-color-pill-hover-bg: #74127F;
+  --ok-color-pill-hover-text: #FFFDF8;
+  --ok-color-pill-visited-text: #5B5059;
+  --ok-color-pill-visited-border: #C9BBA3;
   --ok-shadow-sm: 0 1px 2px rgba(43, 32, 40, 0.06);
   --ok-shadow-md: 0 2px 6px rgba(43, 32, 40, 0.08);
   --ok-shadow-lg: 0 8px 24px rgba(43, 32, 40, 0.10);
@@ -126,6 +141,21 @@
   --ok-color-diagram-edge: #F6C12B;
   --ok-color-diagram-subgraph-title: #E4C6E7;
   --ok-color-diagram-cluster-fill: #21161E;
+  --ok-color-opener-plate: #2A1022;
+  --ok-color-opener-scrim: #2A1022CC;
+  --ok-color-opener-text: #FCF8ED;
+  --ok-color-opener-rule: #F6C12B;
+  --ok-color-opener-success: #93CF9D;
+  --ok-color-opener-warning: #F0C46E;
+  --ok-color-opener-info: #8DC3E8;
+  --ok-color-opener-neutral: #C3B7BF;
+  --ok-color-pill-bg: #3B2142;
+  --ok-color-pill-text: #F6C12B;
+  --ok-color-pill-border: #F6C12B;
+  --ok-color-pill-hover-bg: #F6C12B;
+  --ok-color-pill-hover-text: #170E10;
+  --ok-color-pill-visited-text: #E4C6E7;
+  --ok-color-pill-visited-border: #5A4655;
   --ok-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --ok-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.40);
   --ok-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.45);
@@ -171,6 +201,21 @@
     --ok-color-diagram-edge: #F6C12B;
     --ok-color-diagram-subgraph-title: #E4C6E7;
     --ok-color-diagram-cluster-fill: #21161E;
+    --ok-color-opener-plate: #2A1022;
+    --ok-color-opener-scrim: #2A1022CC;
+    --ok-color-opener-text: #FCF8ED;
+    --ok-color-opener-rule: #F6C12B;
+    --ok-color-opener-success: #93CF9D;
+    --ok-color-opener-warning: #F0C46E;
+    --ok-color-opener-info: #8DC3E8;
+    --ok-color-opener-neutral: #C3B7BF;
+    --ok-color-pill-bg: #3B2142;
+    --ok-color-pill-text: #F6C12B;
+    --ok-color-pill-border: #F6C12B;
+    --ok-color-pill-hover-bg: #F6C12B;
+    --ok-color-pill-hover-text: #170E10;
+    --ok-color-pill-visited-text: #E4C6E7;
+    --ok-color-pill-visited-border: #5A4655;
     --ok-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
     --ok-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.40);
     --ok-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.45);
