@@ -247,7 +247,7 @@ header.header {
    ring: three different looks. The `[href]` lifts these rules above Doc
    Kitty's scoped component styles (0,1,1), which load later. The two groups
    stay apart by their headings and spacing. */
-.dk-pill,
+a.dk-pill[href],
 .dk-machine-links a[href] {
   display: inline-flex;
   align-items: center;

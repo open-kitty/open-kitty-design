@@ -8,6 +8,16 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [0.2.0] - unreleased
 
 Needs Doc Kitty 0.11 (`>=0.11.0 <0.12.0`).
+Closes [#15](https://github.com/open-kitty/open-kitty-design/issues/15).
+
+### Breaking
+
+- **Doc Kitty 0.11 is required.** The supported range is `>=0.11.0 <0.12.0`
+  (was `>=0.9.0 <0.10.0`), stated in the
+  [Doc Kitty guide](docs/guides/use-with-doc-kitty.md). The overlay now imports
+  Doc Kitty's `DocKittyTheme` type and gives the favicon as a package path,
+  which Doc Kitty resolves only since 0.10. To migrate, upgrade Doc Kitty to
+  0.11 together with this package.
 
 ### Added
 
@@ -30,7 +40,8 @@ Needs Doc Kitty 0.11 (`>=0.11.0 <0.12.0`).
   states, and 44px targets under a coarse pointer. New `--ok-color-pill-*`
   tokens.
 - `check:contrast` checks a translucent colour (`#RRGGBBAA`) at its worst case,
-  composited over white and over black. 21 new pairs, 116 checks in all.
+  composited over white and over black, and scores 1:1 an opaque text colour
+  whose luminance lies between the two. 21 new pairs, 116 checks in all.
 
 ### Changed
 
@@ -38,17 +49,14 @@ Needs Doc Kitty 0.11 (`>=0.11.0 <0.12.0`).
   (#15).** The overlay
   sets a 36rem reading column, about 85 characters a line of DINish at 16px
   (median, measured). Before, this site's own 40rem gave 96, and Doc Kitty's
-  60rem an estimated 120 or more. A site can set its own
-  `--dk-width-content`. Headings get more room above than below, blockquotes a
+  60rem an estimated 120 or more. The column is set in the theme's `tokens`,
+  so a site can set its own `--dk-width-content` there or in its `customCss`. Headings get more room above than below, blockquotes a
   gold rule, and the focus ring and link underline use relative units.
 - The overlay uses Doc Kitty's exported `DocKittyTheme` type and sets the
   shield favicon as a package path, which Doc Kitty resolves from the site
   since 0.10.0 (doc-kitty#534). The lookup that guessed where Doc Kitty was
   installed, and its warning, are gone.
-- **Doc Kitty 0.11 is required.** The supported range is `>=0.11.0 <0.12.0`
-  (was `>=0.9.0 <0.10.0`), stated in the
-  [Doc Kitty guide](docs/guides/use-with-doc-kitty.md). The brand-guidance site
-  builds on Doc Kitty 0.11.0 (was 0.9.0 in 0.1.1).
+- The brand-guidance site builds on Doc Kitty 0.11.0 (was 0.9.0 in 0.1.1).
 
 ## [0.1.1]
 

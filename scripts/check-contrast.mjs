@@ -5,7 +5,10 @@
 // A translucent colour (#RRGGBBAA) has no single contrast: it depends on what
 // shows through. It is checked at its worst case, composited (in sRGB, as
 // browsers blend) over pure white and over pure black; the lower ratio counts.
-// A pass then holds over any backdrop, such as the art behind a scrim.
+// Composite luminance rises steadily from the over-black to the over-white
+// result, so an opaque text colour whose luminance lies between the two can
+// meet a backdrop that matches it exactly: such a pair scores 1:1. A pass then
+// holds over any backdrop, such as the art behind a scrim.
 import { readFileSync } from 'node:fs';
 
 const source = JSON.parse(readFileSync(new URL('../tokens/tokens.json', import.meta.url), 'utf8'));
@@ -39,6 +42,13 @@ export const ratio = (a, b) => {
   // A translucent background is composited over each backdrop; a translucent
   // foreground is composited over the background it sits on.
   let worst = Infinity;
+  const fgOpaque = parse(a);
+  const bgc = parse(b);
+  if (fgOpaque.a === 1 && bgc.a < 1) {
+    const [l1, l2] = BACKDROPS.map((d) => luminance(over(bgc, d)));
+    const lf = luminance(fgOpaque.rgb);
+    if (lf >= Math.min(l1, l2) && lf <= Math.max(l1, l2)) return 1;
+  }
   for (const bg of solids(b)) {
     const fgc = parse(a);
     const fg = fgc.a === 1 ? fgc.rgb : over(fgc, bg);
