@@ -75,10 +75,8 @@ universal gate.
 9. **Opener and table hooks for themes** (Operation Open Door, #15): the
    overlay restates Doc Kitty's 30rem opener switch in a container query and
    sets the body's end padding to keep text on its panel; a panel-width token
-   or a state hook would let it stop. The stacked-table label's colour and
-   weight are set by copying Doc Kitty's generated selector (provisional), until
-   Doc Kitty exposes `--dk-table-stack-label-color` and
-   `--dk-table-stack-label-weight` or wraps them in `:where()`.
+   or a state hook would let it stop. (The stacked-table label now takes its
+   colour and weight from Doc Kitty's tokens.)
 
 ## Open Packs (open-packs#509)
 

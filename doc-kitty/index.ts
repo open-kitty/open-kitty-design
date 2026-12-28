@@ -19,10 +19,15 @@ import type { DocKittyTheme } from '@open-kitty/doc-toolkit/config';
 
 export const openKittyTheme: DocKittyTheme = {
   name: 'open-kitty',
-  // Read by Doc Kitty at build time (0.11): a table marked
-  // `<!-- dk-table: stack -->` stacks its rows below this width. 30rem lets the
-  // 36rem reading column keep the table on a desktop and stacks it on a phone.
-  tokens: { '--dk-table-stack-below': '30rem' },
+  // Doc Kitty 0.11's stacked tables. A table marked `<!-- dk-table: stack -->`
+  // stacks its rows below `--dk-table-stack-below` (read at build time): 30rem
+  // lets the 36rem reading column keep the table on a desktop and stacks it on a
+  // phone. Its row labels take the muted colour, in bold.
+  tokens: {
+    '--dk-table-stack-below': '30rem',
+    '--dk-table-stack-label-color': 'var(--dk-color-text-muted)',
+    '--dk-table-stack-label-weight': 'var(--dk-weight-bold)',
+  },
   // Every other value lives in the CSS below, which maps --dk-* onto the neutral
   // --ok-* tokens. Order matters: neutral tokens, fonts, the mapping, chrome.
   customCss: [
