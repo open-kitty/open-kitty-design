@@ -2,7 +2,7 @@
 title: "Follow-up work"
 description: "The scoped next steps after the initial package, by repository."
 doc_status: active
-updated: 2026-12-26T00:00:00Z
+updated: 2026-12-28T00:00:00Z
 kind: Planning
 authors:
   - process:claude-code
@@ -15,8 +15,9 @@ universal gate.
 
 ## This repository
 
-1. **Publish 0.1.0 to GitHub Packages**: pushing the tag `v0.1.0` on `main`
-   runs `.github/workflows/publish.yml`. The Operator pushes the tag.
+1. **Publish to GitHub Packages**: done for 0.1.0 and 0.1.1. Pushing the tag
+   `v<version>` on `main` runs `.github/workflows/publish.yml`; the Operator
+   pushes the tag. 0.2.0 waits on Doc Kitty 0.11.0 (see the changelog).
 2. **Pages**: `.github/workflows/pages.yml` deploys the branded site after
    `ci` succeeds on `main`. It needs Pages enabled with GitHub Actions as its
    source.
@@ -27,12 +28,11 @@ universal gate.
    own blue-grey palette. Their syntax colours meet AA (measured 26 December
    2026: 5.5:1 or more in both modes), so this is a look issue, not an
    accessibility one. It waits on a Doc Kitty hook (below).
-5. **Body size**: checked 26 December 2026. DINish's x-height matches the
-   system face's closely, so the scale stays; inline code is now 0.875em. The
-   measure was too long (95–100 characters at 1440px). This site narrows its
-   own column to 40rem (68–84 characters). Check that with readers, then decide
-   whether the overlay sets it for every Open Kitty site; mind
-   `--dk-width-band` (50rem), which a narrower column clamps.
+5. **Body size and measure**: done. DINish's x-height matches the system
+   face's closely, so the scale stays and inline code is 0.875em. The overlay
+   now sets a 36rem column on every site that uses the theme (Operator, 28 December
+   2026): about 85 characters a line, measured. The earlier 40rem gave 96, not
+   the 68–84 first noted. The metadata band fills the narrower column.
 6. **Ask before adding**: a Fira Code alternative, more DINish weights, or the
    organisation card. Each needs a consumer first. This repository's own
    README banner is displayed from `.github/assets/` and is not packaged.
@@ -52,12 +52,9 @@ universal gate.
 
 ## Doc Kitty (doc-kitty#533)
 
-1. and 2. **Merged as doc-kitty#534, not yet released**: export
-   `DocKittyTheme` from `@open-kitty/doc-toolkit/config`, and resolve a theme's
-   `assets.favicon` from the consumer's project as well as the toolkit. Once a
-   Doc Kitty release carries it, drop this package's derived type and
-   `faviconForDocKitty()` workaround and update the supported Doc Kitty range
-   in the Doc Kitty guide.
+1. and 2. **Done** (doc-kitty#534, released in 0.10.0): Doc Kitty exports
+   `DocKittyTheme` and resolves a theme favicon from the consumer's project.
+   The overlay uses both; its derived type and favicon workaround are gone.
 3. An ADR that records composition with an external brand package, amending
    ADR-0011 for brand themes.
 4. Move Doc Kitty's own sites to the Open Kitty theme, by depending on this
@@ -69,11 +66,19 @@ universal gate.
 7. **Page-format and machine links** (`.dk-page-formats`, `.dk-machine-links`)
    set no link colour, so they show the browser's default blue under every
    theme, neutral included. They should take `--dk-color-text-accent` or
-   `--dk-color-text-muted`.
+   `--dk-color-text-muted`. The Open Kitty overlay now colours both (Operation
+   Open Door, #15).
 8. **OKF export image links**: the bundle rewrites a relative image to an
    absolute site URL (`…/assets/shield/open-kitty-shield.svg`,
    `…/.github/assets/readme-banner.png`) that the site does not serve, so the
    images 404 from the bundle. Link to the served copy instead.
+9. **Opener and table hooks for themes** (Operation Open Door, #15): the
+   overlay restates Doc Kitty's 30rem opener switch in a container query and
+   sets the body's end padding to keep text on its panel; a panel-width token
+   or a state hook would let it stop. The stacked-table label's colour and
+   weight are set by copying Doc Kitty's generated selector (provisional), until
+   Doc Kitty exposes `--dk-table-stack-label-color` and
+   `--dk-table-stack-label-weight` or wraps them in `:where()`.
 
 ## Open Packs (open-packs#509)
 

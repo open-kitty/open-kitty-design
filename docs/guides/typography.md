@@ -2,7 +2,7 @@
 title: "Typography"
 description: "DINish for text and headings, JetBrains Mono for code, and the type scale."
 doc_status: active
-updated: 2026-12-26T00:00:00Z
+updated: 2026-12-28T00:00:00Z
 kind: Reference
 authors:
   - process:claude-code
@@ -48,9 +48,29 @@ Line height is 1.55 for body text (`--ok-leading-normal`) and 1.2 for headings.
 Body text stays at 16px. Measured in Chromium with canvas `measureText`,
 DINish's x-height is 0.51 em against 0.53 for Arial, while its average
 character is about a tenth narrower (0.41 em against 0.46), so a line holds
-more characters. On this site a 1440px-wide window gave an 816px column and
-95–100 characters a line; the site narrows its column to 40rem, where long
-paragraphs measure 68–84. The overlay sets inline code at 0.875em, so it
-matches DINish's x-height.
+more characters. The overlay sets inline code at 0.875em, so it matches
+DINish's x-height.
+
 Headings take a slight negative tracking (`--ok-tracking-display`); all-caps
 labels take positive tracking (`--ok-tracking-caps`, 0.08em).
+
+## Measure
+
+The overlay sets the reading column to **36rem** (`--dk-width-content`), on
+every site that uses the Open Kitty theme. At 16px that holds about 85 characters a line of DINish:
+measured on this site's own prose in Chromium (28 December 2026), lines run 77
+to 94 characters, median 85. For comparison, 33rem gave a median of 78 and
+40rem 96; Doc Kitty's default 60rem would hold an estimated 120 or more.
+
+Doc Kitty keeps one column for everything (its ADR-0053), so tables, code and
+diagrams share the 36rem, and a wide table or code block scrolls sideways. With
+Doc Kitty 0.11, a table scrolls in its own labelled region, and a descriptive
+table can stack its rows on a phone (below 30rem). The metadata band's own
+50rem cap no longer bites: it fills the column. A site that needs more room
+sets its own `--dk-width-content` on `:root` in its `customCss`.
+
+## Chapter openers
+
+A page title over art (Doc Kitty's `title_backdrop`) is set in DINish bold at
+30px (`--dk-text-3xl`), cream on the opener's panel, with a short gold rule
+under it. Doc Kitty 0.11 adds `title_backdrop`; on 0.10 this does not apply.

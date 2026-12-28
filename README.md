@@ -19,7 +19,7 @@ Open Kitty's visual identity, as one small package:
 Doc Kitty does not depend on this package. Open Kitty documentation sites
 compose the two. See [Distribution](./docs/architecture/distribution.md).
 
-> Incubating. Version 0.1.0 is not yet published.
+> Incubating. Published on GitHub Packages: 0.1.0 and 0.1.1.
 
 ## Use it
 
