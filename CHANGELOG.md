@@ -5,6 +5,12 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- The Purple Paws illustration is credited to Stijn Dejongh, generated with OpenAI
+  image tools (Operator ruling, 28 December 2026). Its licence is unchanged: © the
+  Open Kitty contributors, all rights reserved.
+
 ## [0.2.0] - 2026-12-28
 
 Needs Doc Kitty 0.11 (`>=0.11.0 <0.12.0`).
