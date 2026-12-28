@@ -5,11 +5,49 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0] - unreleased
+
+Needs Doc Kitty 0.11 for the items marked *(Doc Kitty 0.11)*; the release
+waits on it.
+
+### Added
+
+- **Chapter openers: a page title over Purple Paws art reads in both themes
+  (#15).** *(Doc Kitty 0.11)* Doc Kitty's `title_backdrop` puts a page's title, status and
+  description over art. The overlay sets them on a hard-edged plum panel over
+  the start side of the art, in light and dark, with a DINish title, a gold
+  rule and an outlined status pill. The panel keeps the
+  text at 4.5:1 over any image, and follows the writing direction; print and
+  narrow columns keep Doc Kitty's own layout. New `--ok-color-opener-*`
+  tokens. The package ships no art: the site supplies it.
+- **Tables and the footer get the Open Kitty look (#15).** Header cells on a
+  recessed surface and hairline rows. *(Doc Kitty 0.11)* A table marked for
+  stacking stacks its rows below 30rem, set through the theme's `tokens`, so on a
+  phone but not in the desktop column; its labels are set in DINish caps. In
+  the footer: DINish group headings *(Doc Kitty 0.11)*, underlined site links (before: the
+  browser's default blue) and page-format pills, purple on parchment in light
+  and gold on subdued plum in dark, with distinct hover, visited and focus
+  states, and 44px targets under a coarse pointer. New `--ok-color-pill-*`
+  tokens.
+- `check:contrast` checks a translucent colour (`#RRGGBBAA`) at its worst case,
+  composited over white and over black. 21 new pairs, 116 checks in all.
+
 ### Changed
 
-- The brand-guidance site builds on Doc Kitty 0.9.1 (was 0.9.0), and the
-  [Doc Kitty guide](docs/guides/use-with-doc-kitty.md) installs 0.9.1 and says the
-  package is tested with 0.9.0 and 0.9.1. The package itself is unchanged.
+- **Lines of prose are shorter on every site that uses the Open Kitty theme
+  (#15).** The overlay
+  sets a 36rem reading column, about 85 characters a line of DINish at 16px
+  (median, measured). Before, this site's own 40rem gave 96, and Doc Kitty's
+  60rem an estimated 120 or more. A site can set its own
+  `--dk-width-content`. Headings get more room above than below, blockquotes a
+  gold rule, and the focus ring and link underline use relative units.
+- The overlay uses Doc Kitty's exported `DocKittyTheme` type and sets the
+  shield favicon as a package path, which Doc Kitty resolves from the site
+  since 0.10.0 (doc-kitty#534). The lookup that guessed where Doc Kitty was
+  installed, and its warning, are gone.
+- The brand-guidance site builds on Doc Kitty 0.10.0 (was 0.9.0 in 0.1.1), and the
+  [Doc Kitty guide](docs/guides/use-with-doc-kitty.md) states the supported
+  range as `>=0.10.0 <0.11.0`.
 
 ## [0.1.1]
 
