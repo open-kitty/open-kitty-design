@@ -240,26 +240,15 @@ header.header {
   font-weight: var(--dk-weight-bold);
 }
 
-/* Site resources: plain links, in the accent, underlined. The `[href]` lifts
-   these rules above Doc Kitty's scoped component styles (0,1,1), which load
-   later. */
+/* Pills, for both machine-data groups: the page formats (`a.dk-pill`) and the
+   site resources (plain anchors in `.dk-machine-links`, styled the same, with
+   no markup change). Gold on subdued plum in dark, purple on parchment in
+   light. Hover fills, visited changes hue and quiets the edge, focus draws the
+   ring: three different looks. The `[href]` lifts these rules above Doc
+   Kitty's scoped component styles (0,1,1), which load later. The two groups
+   stay apart by their headings and spacing. */
+.dk-pill,
 .dk-machine-links a[href] {
-  color: var(--dk-color-text-accent);
-  text-decoration-line: underline;
-  text-decoration-thickness: 0.0625em;
-  text-underline-offset: 0.2em;
-}
-.dk-machine-links a[href]:hover {
-  text-decoration-thickness: 0.125em;
-}
-.dk-machine-links a[href]:focus-visible {
-  outline-color: var(--ok-color-focus);
-}
-
-/* Pills: gold on subdued plum in dark, purple on parchment in light. Hover
-   fills, visited changes hue and quiets the edge, focus draws the ring: three
-   different looks. */
-.dk-pill {
   display: inline-flex;
   align-items: center;
   padding: 0.125rem 0.625rem;
@@ -271,30 +260,33 @@ header.header {
   font-weight: var(--dk-weight-medium);
   line-height: var(--dk-leading-tight);
 }
-a.dk-pill[href] {
+:is(a.dk-pill, .dk-machine-links a)[href] {
   text-decoration: none;
 }
 /* A visited pill keeps its word at 4.5:1; its quieter edge is deliberate and
    decorative (the word, not the edge, identifies the link). */
-a.dk-pill[href]:visited {
+:is(a.dk-pill, .dk-machine-links a)[href]:visited {
   border-color: var(--ok-color-pill-visited-border);
   color: var(--ok-color-pill-visited-text);
 }
-a.dk-pill[href]:hover {
+:is(a.dk-pill, .dk-machine-links a)[href]:hover {
   border-color: var(--ok-color-pill-hover-bg);
   background: var(--ok-color-pill-hover-bg);
   color: var(--ok-color-pill-hover-text);
 }
-a.dk-pill[href]:focus-visible {
+:is(a.dk-pill, .dk-machine-links a)[href]:focus-visible {
   outline: 0.125rem solid var(--ok-color-focus);
   outline-offset: 0.125rem;
   border-radius: var(--dk-radius-pill);
 }
+/* The second group starts a little apart from the first. */
+.dk-machine-data .dk-page-formats {
+  margin-block-start: var(--dk-space-md);
+}
 
 /* Touch: larger targets for a coarse pointer (24px is the floor, WCAG 2.5.8). */
 @media (pointer: coarse) {
-  .dk-machine-links a[href],
-  a.dk-pill[href] {
+  :is(a.dk-pill, .dk-machine-links a)[href] {
     min-block-size: 2.75rem;
   }
 }

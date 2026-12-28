@@ -24,8 +24,9 @@ waits on it.
   recessed surface and hairline rows. *(Doc Kitty 0.11)* A table marked for
   stacking stacks its rows below 30rem, set through the theme's `tokens`, so on a
   phone but not in the desktop column; its labels are set in DINish caps. In
-  the footer: DINish group headings *(Doc Kitty 0.11)*, underlined site links (before: the
-  browser's default blue) and page-format pills, purple on parchment in light
+  the footer: DINish group headings *(Doc Kitty 0.11)*, and pills for both the site
+  resources (before: links in the browser's default blue) and the page formats,
+  purple on parchment in light
   and gold on subdued plum in dark, with distinct hover, visited and focus
   states, and 44px targets under a coarse pointer. New `--ok-color-pill-*`
   tokens.
