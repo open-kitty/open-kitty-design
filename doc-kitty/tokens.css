@@ -35,11 +35,10 @@
   --dk-radius-md: var(--ok-radius-md);
   --dk-radius-lg: var(--ok-radius-lg);
   --dk-radius-pill: var(--ok-radius-pill);
-  --dk-width-content: 36rem;
-  /* The chapter opener (title_backdrop). Colours are in the block below. The
-     panel holding the text covers the start 62% of a wide opener. */
-  --dk-title-backdrop-min-height: 14rem;
-  --dk-title-backdrop-radius: var(--ok-radius-lg);
+  /* The reading column and the chapter opener's size are set in the theme's
+     `tokens` (doc-kitty/index.ts), so a site's own theme tokens can override
+     them. Colours are in the block below. The panel holding the text covers
+     the start 62% of a wide opener. */
   --ok-opener-panel: 62%;
 }
 

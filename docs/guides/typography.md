@@ -67,7 +67,8 @@ diagrams share the 36rem, and a wide table or code block scrolls sideways: a
 table in its own labelled region. A descriptive table can stack its rows on a
 phone (below 30rem). The metadata band's own
 50rem cap no longer bites: it fills the column. A site that needs more room
-sets its own `--dk-width-content` on `:root` in its `customCss`.
+sets its own `--dk-width-content`, in its theme `tokens` or on `:root` in its
+`customCss`.
 
 ## Chapter openers
 
