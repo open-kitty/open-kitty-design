@@ -43,8 +43,8 @@ Some measured ratios:
 | Text on accent fill | 9.7 | 11.4 |
 | Focus ring on page | 9.3 | 11.0 |
 
-On real art, measured in a rendered build (28 December 2026, against the
-upcoming Doc Kitty 0.11's markup) at 1440, 1024 and 390px in both modes, the lowest single
+On real art, measured in a rendered build (28 December 2026, Doc Kitty 0.11.0)
+at 1440, 1024 and 390px in both modes, the lowest single
 pixel behind any opener text gave 5.8:1. The theme pads the text so it never
 leaves the panel, also in a right-to-left page.
 
@@ -52,8 +52,8 @@ leaves the panel, also in a right-to-left page.
 
 - **Underlined links.** Prose links are underlined in every state; hover
   thickens the line.
-- **Focus.** One ring everywhere, in `--ok-color-focus`. With Doc Kitty 0.11, a
-  table's scroll region takes focus with the keyboard and shows the ring.
+- **Focus.** One ring everywhere, in `--ok-color-focus`. A table's scroll region
+  takes focus with the keyboard and shows the ring.
 - **Targets.** Footer links and pills are at least 24px tall (WCAG 2.5.8), and
   44px under a coarse pointer.
 - **Pill states** differ in shape or hue, not only in shade: hover fills,

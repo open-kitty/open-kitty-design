@@ -63,9 +63,9 @@ to 94 characters, median 85. For comparison, 33rem gave a median of 78 and
 40rem 96; Doc Kitty's default 60rem would hold an estimated 120 or more.
 
 Doc Kitty keeps one column for everything (its ADR-0053), so tables, code and
-diagrams share the 36rem, and a wide table or code block scrolls sideways. With
-Doc Kitty 0.11, a table scrolls in its own labelled region, and a descriptive
-table can stack its rows on a phone (below 30rem). The metadata band's own
+diagrams share the 36rem, and a wide table or code block scrolls sideways: a
+table in its own labelled region. A descriptive table can stack its rows on a
+phone (below 30rem). The metadata band's own
 50rem cap no longer bites: it fills the column. A site that needs more room
 sets its own `--dk-width-content` on `:root` in its `customCss`.
 
@@ -73,4 +73,4 @@ sets its own `--dk-width-content` on `:root` in its `customCss`.
 
 A page title over art (Doc Kitty's `title_backdrop`) is set in DINish bold at
 30px (`--dk-text-3xl`), cream on the opener's panel, with a short gold rule
-under it. Doc Kitty 0.11 adds `title_backdrop`; on 0.10 this does not apply.
+under it.
