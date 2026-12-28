@@ -5,7 +5,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [0.2.0] - unreleased
+## [0.2.0] - 2026-12-28
 
 Needs Doc Kitty 0.11 (`>=0.11.0 <0.12.0`).
 Closes [#15](https://github.com/open-kitty/open-kitty-design/issues/15).
