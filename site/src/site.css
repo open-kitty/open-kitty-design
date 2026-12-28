@@ -1,17 +1,8 @@
 /*
- * This guidance site's own layout: its reading measure, and the homepage and
- * Art direction blocks.
+ * This guidance site's own layout: the homepage and Art direction blocks.
  * Site-only: a consumer layer over openKittyTheme (astro.config.mjs), never
  * part of the @open-kitty/design package. Tokens only, no literal colours.
  */
-
-/* Reading measure, for this site only. At 1440px wide Doc Kitty's column was
-   816px and held 95-100 characters a line of DINish; at 40rem (640px), long
-   paragraphs measure 68-84. Whether the overlay should adopt it for every
-   Open Kitty site waits on a check with readers (docs/plans/follow-up.md). */
-:root {
-  --dk-width-content: 40rem;
-}
 
 /* Credit lines under illustrations: small, muted, close to the image. */
 .sl-markdown-content .site-credit {

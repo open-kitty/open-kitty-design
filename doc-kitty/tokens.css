@@ -10,6 +10,12 @@
  *
  * Spacing and the type scale are inherited from Doc Kitty's default: the Open
  * Kitty values are the same 4px ramp and 12-30px scale.
+ *
+ * The reading column is 36rem: about 85 characters a line of DINish at 16px
+ * (median, measured on this repository's guidance prose; 40rem gave 96). Tables,
+ * code and diagrams share it (Doc Kitty ADR-0053). The metadata band keeps its
+ * 50rem cap and so fills the column. A site sets its own value on :root in its
+ * customCss, which loads after this sheet.
  */
 
 :root {
@@ -29,6 +35,12 @@
   --dk-radius-md: var(--ok-radius-md);
   --dk-radius-lg: var(--ok-radius-lg);
   --dk-radius-pill: var(--ok-radius-pill);
+  --dk-width-content: 36rem;
+  /* The chapter opener (title_backdrop). Colours are in the block below. The
+     panel holding the text covers the start 62% of a wide opener. */
+  --dk-title-backdrop-min-height: 14rem;
+  --dk-title-backdrop-radius: var(--ok-radius-lg);
+  --ok-opener-panel: 62%;
 }
 
 :root,
@@ -71,4 +83,10 @@
   --dk-shadow-md: var(--ok-shadow-md);
   --dk-shadow-lg: var(--ok-shadow-lg);
   --dk-shadow-focus: 0 0 0 2px var(--ok-color-bg), 0 0 0 4px var(--ok-color-focus);
+  --dk-title-backdrop-scrim: linear-gradient(
+    to right,
+    var(--ok-color-opener-scrim) var(--ok-opener-panel),
+    transparent var(--ok-opener-panel)
+  );
+  --dk-title-backdrop-fg: var(--ok-color-opener-text);
 }
