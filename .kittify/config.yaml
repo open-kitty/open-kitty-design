@@ -1,0 +1,12 @@
+project:
+  uuid: e728d52a-f963-4212-9c1b-54079c4933b4
+  slug: open-kitty-design
+  node_id: b805cd5cee74
+  build_id: 48cd78b9-e761-5880-8ffe-9e67027e436a
+vcs:
+  type: git
+agents:
+  available:
+  - claude
+  auto_commit: true
+  lint_on_edit: false
