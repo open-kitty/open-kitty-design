@@ -19,7 +19,7 @@ import type { DocKittyTheme } from '@open-kitty/doc-toolkit/config';
 
 export const openKittyTheme: DocKittyTheme = {
   name: 'open-kitty',
-  // Doc Kitty 0.11's stacked tables. A table marked `<!-- dk-table: stack -->`
+  // Stacked tables (Doc Kitty 0.11). A table marked `<!-- dk-table: stack -->`
   // stacks its rows below `--dk-table-stack-below` (read at build time): 30rem
   // lets the 36rem reading column keep the table on a desktop and stacks it on a
   // phone. Its row labels take the muted colour, in bold.

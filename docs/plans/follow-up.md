@@ -17,7 +17,7 @@ universal gate.
 
 1. **Publish to GitHub Packages**: done for 0.1.0 and 0.1.1. Pushing the tag
    `v<version>` on `main` runs `.github/workflows/publish.yml`; the Operator
-   pushes the tag. 0.2.0 waits on Doc Kitty 0.11.0 (see the changelog).
+   pushes the tag. 0.2.0 needs Doc Kitty 0.11.0, published 28 December 2026.
 2. **Pages**: `.github/workflows/pages.yml` deploys the branded site after
    `ci` succeeds on `main`. It needs Pages enabled with GitHub Actions as its
    source.

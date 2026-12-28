@@ -22,13 +22,11 @@ Both packages are on GitHub Packages. With the registry set up as in Doc Kitty's
 [consumer setup guide](https://open-kitty.github.io/doc-kitty/guides/consumer-setup/):
 
 ```sh
-pnpm add @open-kitty/design @open-kitty/doc-toolkit@0.10.0
+pnpm add @open-kitty/design @open-kitty/doc-toolkit@0.11.0
 ```
 
-This package works with Doc Kitty **0.10.x** (`>=0.10.0 <0.11.0`; tested with
-0.10.0). Items marked *(Doc Kitty 0.11)* below style markup that the upcoming
-0.11 adds; on 0.10 they match nothing, and the rest of the theme applies. It
-does not declare Doc Kitty as a dependency, not even an optional peer, so installing it never
+This package works with Doc Kitty **0.11.x** (`>=0.11.0 <0.12.0`; tested with
+0.11.0). It does not declare Doc Kitty as a dependency, not even an optional peer, so installing it never
 pulls in Doc Kitty or Astro: GitHub Packages drops `peerDependenciesMeta`, and an
 optional peer would be installed into every consumer. Your site installs Doc
 Kitty itself; this page states the range, and the changelog says when it
@@ -58,7 +56,7 @@ favicon.
 Beyond the tokens, the overlay styles classes Doc Kitty emits, and nothing
 else: no component or slot is replaced.
 
-- **Chapter openers** *(Doc Kitty 0.11)*. A page that sets `title_backdrop` opens
+- **Chapter openers.** A page that sets `title_backdrop` opens
   on its art, in both modes, with the title, status and description on a plum
   panel over the start side and a gold rule under the title. In a narrow column
   Doc Kitty puts the art above the title. This package ships no art: the site
@@ -68,12 +66,13 @@ else: no component or slot is replaced.
 - **Reading.** A 36rem column (about 85 characters a line, see
   [Typography](./typography.md)), heading rhythm, gold-ruled blockquotes and
   underlined links.
-- **Tables.** Header cells on a recessed surface and hairline rows. *(Doc Kitty
-  0.11)* A table marked `<!-- dk-table: stack -->` stacks its rows below
+- **Tables.** Header cells on a recessed surface and hairline rows, in a
+  labelled scroll region. A table marked `<!-- dk-table: stack -->` stacks its
+  rows below
   30rem, so on a phone but not in the desktop column; the theme sets that
   breakpoint through its `tokens` and styles the row labels.
-- **Footer.** Pills for both groups, the site resources and the page formats;
-  *(Doc Kitty 0.11)* the machine-data group headings.
+- **Footer.** The machine-data group headings, and pills for both groups: the
+  site resources and the page formats.
 
 ## Adjust it for one site
 
@@ -103,4 +102,8 @@ This site is built both ways from the same docs:
   imports this package's theme.
 
 `pnpm check:sites` checks that the branded build carries the Open Kitty tokens,
-fonts and shield, and that the neutral build carries none of them.
+fonts and shield, and that the neutral build carries none of them. It also
+checks that both builds have Doc Kitty's table regions, a stacked table (the
+first table in [Colour](./colour.md) is marked) and the machine-data footer,
+and that only the branded build sets the 30rem stack breakpoint and the
+overlay's opener, pill and label tokens.

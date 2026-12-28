@@ -19,6 +19,7 @@ warm neutral surfaces.
 
 ## Brand colours
 
+<!-- dk-table: stack -->
 | Token | Value | Use |
 |---|---|---|
 | `--ok-brand-purple` | <span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:middle;border:1px solid #8888;background:#74127F"></span> `#74127F` | The primary accent in light mode |

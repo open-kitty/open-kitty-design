@@ -24,8 +24,8 @@ importers:
         specifier: workspace:*
         version: link:..
       '@open-kitty/doc-toolkit':
-        specifier: 0.10.0
-        version: 0.10.0(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(@astrojs/starlight@0.42.11(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(astro@7.5.3(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(@types/node@26.6.12)(yaml@2.9.1))(supports-color@7.2.0)(typescript@5.9.3))(astro@7.5.3(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(@types/node@26.6.12)(yaml@2.9.1))(openapi-types@13.1.1)(playwright@1.62.1)(supports-color@7.2.0)
+        specifier: 0.11.0
+        version: 0.11.0(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(@astrojs/starlight@0.42.11(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(astro@7.5.3(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(@types/node@26.6.12)(yaml@2.9.1))(supports-color@7.2.0)(typescript@5.9.3))(astro@7.5.3(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(@types/node@26.6.12)(yaml@2.9.1))(openapi-types@13.1.1)(playwright@1.62.1)(supports-color@7.2.0)
       astro:
         specifier: ^7.4.13
         version: 7.5.3(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(@types/node@26.6.12)(yaml@2.9.1)
@@ -663,8 +663,8 @@ packages:
     resolution: {integrity: sha512-sXiVUI18qaCei5Y5qXty7xfEKrk4Vx89qKNZkG2sGWZG/iTThO3Xmnp5IjQpXCy941IksVDcl41HhvWRuhDLyw==}
     engines: {node: '>= 12'}
 
-  '@open-kitty/doc-toolkit@0.10.0':
-    resolution: {integrity: sha512-pTVkTEfCtVECTpo2hk9Ij0+V45g46WBevKQ7EgYBQKEsNADJpEMQdQc15fBgQRusjmZHWi6WN+ch1MHA/9y6lQ==, tarball: https://npm.pkg.github.com/download/@open-kitty/doc-toolkit/0.10.0/3bf395784f746b01b46cb915ff50aa0f30a149ab}
+  '@open-kitty/doc-toolkit@0.11.0':
+    resolution: {integrity: sha512-T+HJUJVociHonnaVl0oK6uAWqxF/APci8LKG3CkkIvATbHBCldO2fBTuIWP8AbX1qX5QqTYeHAsy5YEWPRwzRw==, tarball: https://npm.pkg.github.com/download/@open-kitty/doc-toolkit/0.11.0/37b1c1ad4d3dda2485d15b0073f6cefd139950e2}
     engines: {node: '>=22.22.0'}
     hasBin: true
     peerDependencies:
@@ -3364,7 +3364,7 @@ snapshots:
       '@node-rs/xxhash-win32-ia32-msvc': 1.7.8
       '@node-rs/xxhash-win32-x64-msvc': 1.7.8
 
-  '@open-kitty/doc-toolkit@0.10.0(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(@astrojs/starlight@0.42.11(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(astro@7.5.3(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(@types/node@26.6.12)(yaml@2.9.1))(supports-color@7.2.0)(typescript@5.9.3))(astro@7.5.3(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(@types/node@26.6.12)(yaml@2.9.1))(openapi-types@13.1.1)(playwright@1.62.1)(supports-color@7.2.0)':
+  '@open-kitty/doc-toolkit@0.11.0(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(@astrojs/starlight@0.42.11(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(astro@7.5.3(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(@types/node@26.6.12)(yaml@2.9.1))(supports-color@7.2.0)(typescript@5.9.3))(astro@7.5.3(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(@types/node@26.6.12)(yaml@2.9.1))(openapi-types@13.1.1)(playwright@1.62.1)(supports-color@7.2.0)':
     dependencies:
       '@astrojs/markdown-remark': 7.4.0(supports-color@7.2.0)
       '@astrojs/sitemap': 3.7.8

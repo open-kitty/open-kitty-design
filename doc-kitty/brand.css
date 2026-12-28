@@ -7,8 +7,8 @@
  *
  * It styles classes Doc Kitty or Starlight emit, and nothing else. Starlight's
  * content rules sit in a cascade layer, so these unlayered rules win without
- * raising specificity. Selectors for markup that Doc Kitty 0.11 adds (title
- * backdrop, table regions, the machine-data footer) match nothing on 0.10.
+ * raising specificity. It targets Doc Kitty 0.11's markup (title backdrop,
+ * table regions, the machine-data footer).
  */
 
 /* ===== Type ============================================================== */
