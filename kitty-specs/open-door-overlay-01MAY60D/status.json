@@ -1,0 +1,97 @@
+{
+  "event_count": 32,
+  "last_event_id": "01MAYG3T8YF9TF8YB4THNHE2VA",
+  "materialized_at": "2026-12-28T14:15:48.766787+00:00",
+  "mission_number": "1",
+  "mission_slug": "open-door-overlay-01MAY60D",
+  "mission_type": "software-dev",
+  "schema_version": 2,
+  "summary": {
+    "approved": 0,
+    "blocked": 0,
+    "canceled": 0,
+    "claimed": 0,
+    "done": 2,
+    "for_review": 0,
+    "in_progress": 0,
+    "in_review": 0,
+    "planned": 0
+  },
+  "work_packages": {
+    "WP01": {
+      "actor": "merge",
+      "agent": "claude::reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 3,
+      "implementer_of_record": "claude::designer-dagmar",
+      "lane": "done",
+      "last_event_id": "01MAYG3SX41HZNSJVAVY7X3DKV",
+      "last_transition_at": "2026-12-28T14:15:48.388459+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review",
+        "Review cycle 1: reject (2 majors)",
+        "Cycle 1 findings folded",
+        "Cycle 2: approve, no remaining findings (independent subagent review)",
+        "Reopen: align with Doc Kitty's shipped contract (doc-kitty#569)",
+        "Aligned with doc-kitty#569",
+        "Review of alignment: reject (print, RTL)",
+        "Cycle 3 fixes: print, RTL, label, 36rem",
+        "Cycle 3: approve (print, RTL, label fixed; independent subagent review)"
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review": null,
+      "review_result": {
+        "reference": "review-cycle://open-door-overlay-01MAY60D/WP01-tokens-contrast-and-overlay-css/review-cycle-2.md",
+        "reviewer": "reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": null,
+      "shell_pid_created_at": null,
+      "subtasks": {
+        "T001": "done",
+        "T002": "done",
+        "T003": "done",
+        "T004": "done",
+        "T005": "done",
+        "T006": "done",
+        "T007": "done"
+      }
+    },
+    "WP02": {
+      "actor": "merge",
+      "agent": "claude::reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 1,
+      "implementer_of_record": "claude::designer-dagmar",
+      "lane": "done",
+      "last_event_id": "01MAYG3T8YF9TF8YB4THNHE2VA",
+      "last_transition_at": "2026-12-28T14:15:48.766787+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review",
+        "Cycle 1: reject (doc accuracy) with aggregate folds",
+        "Cycle 1 and aggregate folds",
+        "Cycle 2: approve (independent subagent review)"
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review": null,
+      "review_result": {
+        "reference": "review-cycle://open-door-overlay-01MAY60D/WP02-housekeeping-and-docs/review-cycle-2.md",
+        "reviewer": "reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 30522,
+      "shell_pid_created_at": "1798466662.56",
+      "subtasks": {
+        "T008": "done",
+        "T009": "done",
+        "T010": "done"
+      }
+    }
+  }
+}

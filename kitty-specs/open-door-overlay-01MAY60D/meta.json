@@ -1,0 +1,38 @@
+{
+  "accept_commit": "e3207003fc09abbd5f4723ea4e8338ddb5be7cd0",
+  "acceptance_history": [
+    {
+      "accept_commit": "e3207003fc09abbd5f4723ea4e8338ddb5be7cd0",
+      "acceptance_mode": "pr",
+      "accepted_at": "2026-12-28T14:15:37.686477+00:00",
+      "accepted_by": "system",
+      "accepted_from_commit": "1368b52b701998f4e8183f3ac70c9cbb597384a3"
+    }
+  ],
+  "acceptance_mode": "pr",
+  "accepted_at": "2026-12-28T14:15:37.686477+00:00",
+  "accepted_by": "system",
+  "accepted_from_commit": "1368b52b701998f4e8183f3ac70c9cbb597384a3",
+  "baseline_merge_commit": "e928f0b64fc05b4bfca5f93b18c6ed39b2936b15",
+  "contracts": "none",
+  "contracts_rationale": "The mission defines no interface of its own: it styles markup whose contract Doc Kitty owns (doc-kitty kitty-specs/open-door-title-footer-tables-01MAY5ND/contracts/open-door-surfaces.md, grounding section 2.10).",
+  "created_at": "2026-12-28T11:19:12.246684+00:00",
+  "flattened": false,
+  "friendly_name": "open door overlay",
+  "merged_at": "2026-12-28T14:15:48.252172+00:00",
+  "merged_commit": "e928f0b64fc05b4bfca5f93b18c6ed39b2936b15",
+  "mid8": "01MAY60D",
+  "mission_id": "01MAY60DBN2K8144Z9C04VB8G4",
+  "mission_number": 1,
+  "mission_slug": "open-door-overlay-01MAY60D",
+  "mission_type": "software-dev",
+  "path_conventions": "waived",
+  "path_conventions_rationale": "A design-token and theme package: its sources are tokens/, doc-kitty/, fonts/ and scripts/, and it has no unit-test tree; verification is pnpm check, the two site builds and check:sites.",
+  "purpose_context": "This mission advances open door overlay on issue-15-open-door so stakeholders can track the work from mission creation onward.",
+  "purpose_tldr": "open door overlay",
+  "slug": "open-door-overlay-01MAY60D",
+  "status_phase": "1",
+  "target_branch": "issue-15-open-door",
+  "topology": "single_branch",
+  "topology_source": "explicit"
+}

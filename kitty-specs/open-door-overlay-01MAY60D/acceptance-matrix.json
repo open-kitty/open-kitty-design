@@ -1,0 +1,99 @@
+{
+  "mission_slug": "open-door-overlay-01MAY60D",
+  "mission_number": "",
+  "mission_type": "software-dev",
+  "overall_verdict": "pass",
+  "criteria": [
+    {
+      "criterion_id": "FR-001",
+      "description": "A title_backdrop page renders the opener as specified in both themes at 1440/1024/390, with text at 4.5:1 or more over the real art",
+      "proof_type": "rendered_check",
+      "evidence": "Playwright on a local pack of doc-kitty issue-562-open-door 4698eaf (pre-release 0.11); re-run on the published 0.11.0 before the PR is marked ready; lowest single pixel behind opener text 5.77:1; description ends at least 9.87:1; print and RTL verified (independent review cycle 3)",
+      "pass_fail": "pass",
+      "verified_by": "claude::designer-dagmar",
+      "verified_at": "2026-12-28T14:15:08.374043+00:00",
+      "notes": "Plain pages unchanged; narrow layout is Doc Kitty's"
+    },
+    {
+      "criterion_id": "FR-002",
+      "description": "Opener tokens exist in both modes with contrast pairs",
+      "proof_type": "automated_test",
+      "evidence": "pnpm check: 116 of 116 checks; opener-* pairs listed in check:contrast --verbose",
+      "pass_fail": "pass",
+      "verified_by": "claude::designer-dagmar",
+      "verified_at": "2026-12-28T14:15:11.584730+00:00",
+      "notes": "opener-text-muted and opener-focus dropped as unused"
+    },
+    {
+      "criterion_id": "FR-003",
+      "description": "check-contrast composites a translucent colour over white and black and fails a weak alpha",
+      "proof_type": "automated_test",
+      "evidence": "Negative control: scrim alpha 66 failed 16 checks; alpha CC passes (worst case 4.88:1)",
+      "pass_fail": "pass",
+      "verified_by": "claude::designer-dagmar",
+      "verified_at": "2026-12-28T14:15:14.737247+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-004",
+      "description": "The overlay sets a 36rem column, about 85 DINish characters a line",
+      "proof_type": "rendered_check",
+      "evidence": "Chromium measurement on this site's prose: median 85, range 77-94 at 16px; site.css 40rem override removed",
+      "pass_fail": "pass",
+      "verified_by": "claude::designer-dagmar",
+      "verified_at": "2026-12-28T14:15:18.801830+00:00",
+      "notes": "Operator ruling 36rem (revised from 33rem)"
+    },
+    {
+      "criterion_id": "FR-005",
+      "description": "Heading rhythm, gold-ruled blockquote, underlined links, focus ring, 24px/44px targets",
+      "proof_type": "rendered_check",
+      "evidence": "Playwright: footer targets 24px desktop, 44px coarse pointer; focus ring in --ok-color-focus; blockquote and aside borders checked",
+      "pass_fail": "pass",
+      "verified_by": "claude::designer-dagmar",
+      "verified_at": "2026-12-28T14:15:21.908846+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-006",
+      "description": "Table header, rows, scroll region and stacked labels; stack below 30rem",
+      "proof_type": "rendered_check",
+      "evidence": "On a local pack of doc-kitty issue-562-open-door 4698eaf (pre-release 0.11); re-run on the published 0.11.0 before the PR is marked ready: marked table unstacked at 1440 and 1024 (576px region), stacked at 390 with muted bold labels; @container dk-table (width<30rem) emitted from the theme token",
+      "pass_fail": "pass",
+      "verified_by": "claude::designer-dagmar",
+      "verified_at": "2026-12-28T14:15:24.914115+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-007",
+      "description": "Footer headings and pills with distinct hover, visited and focus",
+      "proof_type": "rendered_check",
+      "evidence": "Playwright screenshots light/dark; pill pairs in check:contrast (visited border recorded decorative at 1.5)",
+      "pass_fail": "pass",
+      "verified_by": "claude::designer-dagmar",
+      "verified_at": "2026-12-28T14:15:27.958886+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-008",
+      "description": "Exported DocKittyTheme type and specifier favicon; no stale Doc Kitty range claims",
+      "proof_type": "automated_test",
+      "evidence": "tsc against doc-toolkit 0.10.0 (reviewer); dk-theme-favicon.svg byte-identical to the shield; grep finds no 0.9 range or #534-not-released claim",
+      "pass_fail": "pass",
+      "verified_by": "claude::designer-dagmar",
+      "verified_at": "2026-12-28T14:15:30.968792+00:00",
+      "notes": ""
+    },
+    {
+      "criterion_id": "FR-009",
+      "description": "Guides and changelog describe the treatment and tokens accurately",
+      "proof_type": "manual_review",
+      "evidence": "WP02 independent review cycle 2: approve; claims checked against code and measurements",
+      "pass_fail": "pass",
+      "verified_by": "claude::designer-dagmar",
+      "verified_at": "2026-12-28T14:15:34.280763+00:00",
+      "notes": ""
+    }
+  ],
+  "negative_invariants": []
+}
