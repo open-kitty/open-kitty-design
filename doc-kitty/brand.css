@@ -215,17 +215,13 @@ header.header {
 }
 
 /* Stacked rows (a table marked `<!-- dk-table: stack -->`): Doc Kitty emits
-   the whole stacked state below `--dk-table-stack-below`, which the Open Kitty
-   theme sets to 30rem through its `tokens` (index.ts), so a 36rem desktop
-   column keeps the table. The label exists only while stacked, so this needs
-   no condition of its own. PROVISIONAL: the selector copies Doc Kitty's own
-   label rule so the colour and weight win by order, until Doc Kitty exposes
-   them as tokens (docs/plans/follow-up.md). */
-.sl-markdown-content .dk-table-scroll > table.dk-table--stack > tbody > tr > :is(td, th)[data-label]::before {
-  color: var(--dk-color-text-muted);
+   the whole stacked state below `--dk-table-stack-below`, and the label's
+   colour and weight from its tokens; the Open Kitty theme sets all three in
+   index.ts. The label exists only while stacked, so this needs no condition
+   of its own: it sets the face. */
+.dk-table--stack :is(td, th)[data-label]::before {
   font-family: var(--dk-font-display);
   font-size: var(--dk-text-xs);
-  font-weight: var(--dk-weight-bold);
   letter-spacing: var(--dk-tracking-caps);
   text-transform: uppercase;
 }
