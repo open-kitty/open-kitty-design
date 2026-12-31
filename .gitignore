@@ -46,6 +46,7 @@ kitty-specs/*/.kittify/dossiers/
 .vibe/
 .pi/
 .letta/
+.devin/
 .github/copilot/
 .agents/skills/spec-kitty-*/
 .agents/skills/spec-kitty.*/
@@ -87,3 +88,4 @@ kitty-specs/*/.kittify/dossiers/
 # Keep the Op index tracked: it is this repository's record of its Ops
 # (Operator, 28 December 2026). After the auto-managed blocks, so upgrades keep it.
 !kitty-ops/ops-index.jsonl
+.worktrees/
