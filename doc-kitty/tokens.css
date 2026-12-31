@@ -11,11 +11,11 @@
  * Spacing and the type scale are inherited from Doc Kitty's default: the Open
  * Kitty values are the same 4px ramp and 12-30px scale.
  *
- * The reading column is 36rem: about 85 characters a line of DINish at 16px
- * (median, measured on this repository's guidance prose; 40rem gave 96). Tables,
- * code and diagrams share it (Doc Kitty ADR-0053). The metadata band keeps its
- * 50rem cap and so fills the column. A site sets its own value on :root in its
- * customCss, which loads after this sheet.
+ * The reading column is 48rem, and prose is 18px on a screen of 40rem or wider
+ * (--ok-prose-size, used in brand.css): see docs/guides/typography.md for the
+ * measured line lengths. Tables, code and diagrams share the column (Doc Kitty
+ * ADR-0053). The metadata band keeps its 50rem cap and so fills the column. A
+ * site sets its own values on :root in its customCss, which loads after this sheet.
  */
 
 :root {
@@ -40,6 +40,14 @@
      them. Colours are in the block below. The panel holding the text covers
      the start 62% of a wide opener. */
   --ok-opener-panel: 62%;
+  /* The size of prose in the content area. 16px on a phone and in print. */
+  --ok-prose-size: 1rem;
+}
+
+@media screen and (min-width: 40rem) {
+  :root {
+    --ok-prose-size: 1.125rem;
+  }
 }
 
 :root,
