@@ -45,7 +45,9 @@ The package ships the weights it uses, and no more: DINish 400, 400 italic,
 Doc Kitty's default type scale (12 to 30px) and 4px spacing ramp are kept.
 Line height is 1.55 for body text (`--ok-leading-normal`) and 1.2 for headings.
 
-Body text stays at 16px. Measured in Chromium with canvas `measureText`,
+Prose is 18px on a screen of 40rem or wider, and 16px on a phone and in print
+(`--ok-prose-size`). Headings, navigation and labels keep Doc Kitty's scale.
+Measured in Chromium with canvas `measureText`,
 DINish's x-height is 0.51 em against 0.53 for Arial, while its average
 character is about a tenth narrower (0.41 em against 0.46), so a line holds
 more characters. The overlay sets inline code at 0.875em, so it matches
@@ -56,19 +58,21 @@ labels take positive tracking (`--ok-tracking-caps`, 0.08em).
 
 ## Measure
 
-The overlay sets the reading column to **36rem** (`--dk-width-content`), on
-every site that uses the Open Kitty theme. At 16px that holds about 85 characters a line of DINish:
-measured on this site's own prose in Chromium (28 December 2026), lines run 77
-to 94 characters, median 85. For comparison, 33rem gave a median of 78 and
-40rem 96; Doc Kitty's default 60rem would hold an estimated 120 or more.
+The overlay sets the reading column to **48rem** (`--dk-width-content`), on
+every site that uses the Open Kitty theme. With 18px prose that holds about 97
+characters a line of DINish: measured on this site's own prose in Chromium
+(31 December 2026, windows of 1440 and 1920px), most lines run 88 to 105
+characters, median 97. Until 0.3.0 the column was 36rem with 16px prose, a
+median of 85. That was closer to the usual advice on line length, but it used
+less than half of a wide screen and cramped tables (Operator, 31 December 2026).
 
 Doc Kitty keeps one column for everything (its ADR-0053), so tables, code and
-diagrams share the 36rem, and a wide table or code block scrolls sideways: a
+diagrams share the 48rem, and a wide table or code block scrolls sideways: a
 table in its own labelled region. A descriptive table can stack its rows on a
 phone (below 30rem). The metadata band's own
 50rem cap no longer bites: it fills the column. A site that needs more room
 sets its own `--dk-width-content`, in its theme `tokens` or on `:root` in its
-`customCss`.
+`customCss`. It can set `--ok-prose-size` on `:root` in the same way.
 
 ## Chapter openers
 

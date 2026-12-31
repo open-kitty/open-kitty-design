@@ -32,7 +32,8 @@ universal gate.
    face's closely, so the scale stays and inline code is 0.875em. The overlay
    now sets a 36rem column on every site that uses the theme (Operator, 28 December
    2026): about 85 characters a line, measured. The earlier 40rem gave 96, not
-   the 68–84 first noted. The metadata band fills the narrower column.
+   the 68–84 first noted. Superseded on 31 December 2026: 48rem with 18px prose
+   (0.3.0). The metadata band fills the narrower column.
 6. **Ask before adding**: a Fira Code alternative, more DINish weights, or the
    organisation card. Each needs a consumer first. This repository's own
    README banner is displayed from `.github/assets/` and is not packaged.

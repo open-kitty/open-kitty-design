@@ -1,6 +1,6 @@
 {
   "name": "@open-kitty/design",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Open Kitty's visual identity: design tokens, typefaces, marks, and a Doc Kitty theme overlay.",
   "type": "module",
   "license": "MIT AND CC-BY-4.0 AND OFL-1.1",

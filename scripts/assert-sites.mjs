@@ -44,6 +44,7 @@ function inspect(dist) {
     favicon: existsSync(join(dir, 'dk-theme-favicon.svg')),
     openerRules: /\.dk-title--backdrop/.test(css) && /--ok-color-opener-scrim/.test(css),
     pillRules: /--ok-color-pill-bg/.test(css),
+    readingColumn: /--dk-width-content:\s*48rem/.test(css) && /--ok-prose-size:\s*1\.125rem/.test(css),
     stackBelow30: /@container dk-table \(width<30rem\)/.test(css),
     stackLabelTokens: /--dk-table-stack-label-color:\s*var\(--dk-color-text-muted\)/.test(css),
   };
@@ -54,6 +55,7 @@ const neutral = inspect('dist-neutral');
 
 if (branded) {
   if (!branded.okTokens) problems.push('dist: --ok-* tokens missing from the CSS');
+  if (!branded.readingColumn) problems.push('dist: the 48rem reading column or the 18px prose size is missing');
   if (!branded.dkMapped) problems.push('dist: --dk-* tokens are not mapped onto --ok-*');
   if (!branded.fontFaces) problems.push('dist: no DINish @font-face');
   if (branded.fontFiles !== 8) problems.push(`dist: expected 8 font files, found ${branded.fontFiles}`);

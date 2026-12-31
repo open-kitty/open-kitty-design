@@ -34,6 +34,12 @@ header.header {
 
 /* ===== Reading =========================================================== */
 
+/* Prose size (doc-kitty/tokens.css): 18px on a wide screen, where the 48rem
+   column has room for it; headings keep Doc Kitty's own scale. */
+.sl-markdown-content {
+  font-size: var(--ok-prose-size);
+}
+
 /* Heading rhythm: more room above a heading than below it, so each heading
    reads as part of the text it introduces. */
 .sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + h2:not(:where(.not-content *)) {

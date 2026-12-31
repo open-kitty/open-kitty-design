@@ -63,8 +63,8 @@ else: no component or slot is replaced.
   supplies it, through the page's `title_backdrop.src` or a default in its
   theme layer's `assets.titleBackdrop`. The panel keeps the text at 4.5:1 over
   any image (see [Accessibility](./accessibility.md)).
-- **Reading.** A 36rem column (about 85 characters a line, see
-  [Typography](./typography.md)), heading rhythm, gold-ruled blockquotes and
+- **Reading.** A 48rem column with 18px prose on wide screens (about 97 characters
+  a line, see [Typography](./typography.md)), heading rhythm, gold-ruled blockquotes and
   underlined links.
 - **Tables.** Header cells on a recessed surface and hairline rows, in a
   labelled scroll region. A table marked `<!-- dk-table: stack -->` stacks its

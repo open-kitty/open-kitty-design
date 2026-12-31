@@ -21,12 +21,12 @@ export const openKittyTheme: DocKittyTheme = {
   name: 'open-kitty',
   // Stacked tables (Doc Kitty 0.11). A table marked `<!-- dk-table: stack -->`
   // stacks its rows below `--dk-table-stack-below` (read at build time): 30rem
-  // lets the 36rem reading column keep the table on a desktop and stacks it on a
+  // lets the 48rem reading column keep the table on a desktop and stacks it on a
   // phone. Its row labels take the muted colour, in bold.
-  // The reading column (36rem) and the chapter opener's size are set here too,
+  // The reading column (48rem, for the 18px prose brand.css sets on wide screens) and the chapter opener's size are set here too,
   // not in the CSS, so a site's own theme `tokens` still override them.
   tokens: {
-    '--dk-width-content': '36rem',
+    '--dk-width-content': '48rem',
     '--dk-title-backdrop-min-height': '14rem',
     '--dk-title-backdrop-radius': 'var(--ok-radius-lg)',
     '--dk-table-stack-below': '30rem',

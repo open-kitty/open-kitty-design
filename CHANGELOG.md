@@ -5,8 +5,16 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-31
+
 ### Changed
 
+- **A wider reading column with larger text, on every site that uses the Open
+  Kitty theme.** The column is 48rem (was 36rem), and prose is 18px on a screen of
+  40rem or wider (was 16px). Phones and print keep 16px. A line holds about 97
+  characters (median, measured; was 85). To keep the earlier look, set
+  `--dk-width-content: 36rem` in your theme's `tokens`, and `--ok-prose-size: 1rem`
+  on `:root` in your `customCss`.
 - **Doc Kitty 0.12 is supported.** The supported range is `>=0.11.0 <0.13.0` (was
   `>=0.11.0 <0.12.0`), stated in the
   [Doc Kitty guide](docs/guides/use-with-doc-kitty.md). Version 0.2.0 already works
