@@ -7,6 +7,11 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Doc Kitty 0.12 is supported.** The supported range is `>=0.11.0 <0.13.0` (was
+  `>=0.11.0 <0.12.0`), stated in the
+  [Doc Kitty guide](docs/guides/use-with-doc-kitty.md). Version 0.2.0 already works
+  with Doc Kitty 0.12, so no update of this package is needed. The guidance site
+  builds on 0.12.0.
 - The Purple Paws illustration is credited to Stijn Dejongh, generated with OpenAI
   image tools (Operator ruling, 28 December 2026). Its licence is unchanged: © the
   Open Kitty contributors, all rights reserved.

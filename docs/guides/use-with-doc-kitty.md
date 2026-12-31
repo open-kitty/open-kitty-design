@@ -2,7 +2,7 @@
 title: "Use it in a Doc Kitty site"
 description: "Give a Doc Kitty documentation site the Open Kitty look by installing this package and passing its theme."
 doc_status: active
-updated: 2026-12-28T00:00:00Z
+updated: 2026-12-31T00:00:00Z
 kind: How-To
 authors:
   - process:claude-code
@@ -22,11 +22,11 @@ Both packages are on GitHub Packages. With the registry set up as in Doc Kitty's
 [consumer setup guide](https://open-kitty.github.io/doc-kitty/guides/consumer-setup/):
 
 ```sh
-pnpm add @open-kitty/design @open-kitty/doc-toolkit@0.11.0
+pnpm add @open-kitty/design @open-kitty/doc-toolkit@0.12.0
 ```
 
-This package works with Doc Kitty **0.11.x** (`>=0.11.0 <0.12.0`; tested with
-0.11.0). It does not declare Doc Kitty as a dependency, not even an optional peer, so installing it never
+This package works with Doc Kitty **0.11.x and 0.12.x** (`>=0.11.0 <0.13.0`; tested
+with 0.11.0 and 0.12.0). It does not declare Doc Kitty as a dependency, not even an optional peer, so installing it never
 pulls in Doc Kitty or Astro: GitHub Packages drops `peerDependenciesMeta`, and an
 optional peer would be installed into every consumer. Your site installs Doc
 Kitty itself; this page states the range, and the changelog says when it
