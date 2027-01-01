@@ -6,7 +6,7 @@ is in [docs/](docs/README.md).
 ## Entering work
 
 On entering new work here, use Open Packs' foundation procedure
-[`orient-on-entering-work`](https://github.com/open-kitty/open-packs/blob/v0.8.0/packs/foundation/procedures/orient-on-entering-work.procedure.yaml)
+[`orient-on-entering-work`](https://github.com/open-kitty/open-packs/blob/v0.8.1/packs/foundation/procedures/orient-on-entering-work.procedure.yaml)
 in proportion to the risk of the work; it is available guidance, not a gate.
 
 ## Guidance
@@ -16,7 +16,7 @@ agent profile and guidance that fit the task. This repository has no activation 
 find is reference, not a rule. Consulting Charter needs no Mission and no Op. Without a
 service, carry on with the repository's own rules.
 
-`spec-kitty` itself is not connected to Charter here, and since 4.0.0rc10 it ships no Mission Type. To run a Mission,
+`spec-kitty` itself is not connected to Charter here, and since 4.0.0 it ships no Mission Type. To run a Mission,
 first add one, as the [upgrade guide](https://open-kitty.github.io/spec-kitty/guides/how-to/installation/upgrade-to-4-0/) describes.
 
 Before a decision that reaches other repositories, such as a contract they consume, read the intended
